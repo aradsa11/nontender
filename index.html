@@ -769,9 +769,11 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" id="btn-download-total-selisih" onclick="downloadTotalSelisihXlsx()" class="hidden px-3 py-1.5 text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white rounded cursor-pointer">
-              Download Total Selisih (.pdf)
+              Rekap Selisih
             </button>
-            <button onclick="addItemRow()" class="px-3 py-1.5 text-xs font-medium bg-slate-800 text-white rounded hover:bg-slate-700 cursor-pointer">+ Tambah Baris</button>
+            <button type="button" id="btn-kembali-ke-hps" onclick="kembaliKeHps()" class="px-3 py-1.5 text-xs font-semibold bg-slate-600 hover:bg-slate-500 text-white rounded cursor-pointer">
+              HPS 100%
+            </button>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -786,12 +788,11 @@
                 <th class="border p-1.5 w-32">Jumlah HPS</th>
                 <th class="border p-1.5 w-28">Penawaran Sat.</th>
                 <th class="border p-1.5 w-32">Jumlah Penawaran</th>
-                <th class="border p-1.5 w-28 bg-emerald-50">Negosiasi Sat. 110%</th>
-                <th class="border p-1.5 w-32 bg-emerald-50">Jumlah Negosiasi 110%</th>
+                <th id="th-nego-sat" class="border p-1.5 w-28 bg-emerald-50">Negosiasi Sat. 110%</th>
+                <th id="th-jml-nego" class="border p-1.5 w-32 bg-emerald-50">Jumlah Negosiasi 110%</th>
                 <th class="border p-1.5 w-16">% HPS</th>
                 <th class="border p-1.5 w-20">Kesimpulan</th>
-                <th id="th-selisih-pen-nego" class="border p-1.5 w-32 bg-sky-50">Selisih Penawaran &amp; Nego</th>
-                <th class="border p-1.5 w-10">Aksi</th>
+                <th id="th-selisih-pen-nego" class="border p-1.5 w-24 max-w-[96px] leading-tight bg-sky-50">Selisih Penawaran &amp; Nego</th>
               </tr>
             </thead>
             <tbody id="items-tbody"></tbody>
@@ -1116,6 +1117,48 @@
         <p id="rekap-data-alert-message" class="font-medium text-slate-800"></p>
         <div class="flex justify-end">
           <button type="button" onclick="closeRekapDataAlertModal()" class="px-4 py-1.5 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded cursor-pointer">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP KONFIRMASI HILANGKAN KOREKSI -->
+  <div id="modal-hilangkan-koreksi-confirm" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4" onclick="if(event.target===this) cancelHilangkanKoreksiConfirmModal()">
+    <div class="bg-white rounded-xl border border-slate-300 shadow-xl max-w-md w-full overflow-hidden">
+      <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="text-xs font-bold text-slate-800">Konfirmasi Hilangkan Koreksi</div>
+        <button type="button" onclick="cancelHilangkanKoreksiConfirmModal()" class="text-slate-500 hover:text-slate-800 text-xs font-bold px-2 py-0.5 rounded cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-4 text-xs text-slate-700 leading-relaxed">
+        <p id="hilangkan-koreksi-confirm-message" class="font-medium text-slate-800">Penyedia bisa membuktikan penawaran melebih HPS 110% ?</p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="cancelHilangkanKoreksiConfirmModal()" class="px-3.5 py-1.5 text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 rounded cursor-pointer">
+            Batal
+          </button>
+          <button type="button" onclick="acceptHilangkanKoreksiConfirmModal()" class="px-4 py-1.5 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded cursor-pointer">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP KONFIRMASI HPS 100% / 110% -->
+  <div id="modal-hps-koreksi-confirm" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4" onclick="if(event.target===this) cancelHpsKoreksiConfirmModal()">
+    <div class="bg-white rounded-xl border border-slate-300 shadow-xl max-w-md w-full overflow-hidden">
+      <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="text-xs font-bold text-slate-800">Konfirmasi Negosiasi HPS</div>
+        <button type="button" onclick="cancelHpsKoreksiConfirmModal()" class="text-slate-500 hover:text-slate-800 text-xs font-bold px-2 py-0.5 rounded cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-4 text-xs text-slate-700 leading-relaxed">
+        <p id="hps-koreksi-confirm-message" class="font-medium text-slate-800"></p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="cancelHpsKoreksiConfirmModal()" class="px-3.5 py-1.5 text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 rounded cursor-pointer">
+            Batal
+          </button>
+          <button type="button" onclick="acceptHpsKoreksiConfirmModal()" class="px-4 py-1.5 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded cursor-pointer">
             OK
           </button>
         </div>
@@ -1567,7 +1610,7 @@ function getJadwalInfo(key) {
 function getItemNegoAndTimpangStatus(it) {
   const hasVol = it && it.vol !== null && it.vol !== undefined && !isNaN(Number(it.vol));
   if (!hasVol) {
-    return { isTimpang: false, isRedAlert: false, pct: 0, negoSat: (it && it.nego) || 0, jmlNego: 0 };
+    return { isTimpang: false, isRedAlert: false, hasRedAlertCondition: false, pct: 0, negoSat: (it && it.nego) || 0, jmlNego: 0, isBypassed: false };
   }
   const vol = Number(it.vol) || 0;
   const hps = Number(it.hps) || 0;
@@ -1576,13 +1619,19 @@ function getItemNegoAndTimpangStatus(it) {
   const jmlPen = vol * pen;
   const pct = jmlHps > 0 ? (jmlPen / jmlHps) * 100 : 0;
   const pctRounded = Math.round(pct);
+  const isBypassed = Boolean(it && it.bypassAutoKoreksi);
+  const isKembaliHps100 = Boolean(it && it.koreksiKeHps100);
   // Di atas 100% tetap berstatus Timpang; blok merah untuk 111% ke atas (mengantisipasi presisi floating-point seperti 110.99999999999999)
   const isTimpang = pct > 100;
-  const isRedAlert = pctRounded >= 111 || pct >= 110.999999;
-  // Jika timpang di atas 110% (atau 111% ke atas), Negosiasi Sat. & Jumlah Negosiasi dibuat 110% dari HPS
-  const negoSat = (pct > 110 || isRedAlert) ? (hps * 1.1) : (it.nego !== null && it.nego !== undefined && !isNaN(Number(it.nego)) ? Number(it.nego) : Math.min(pen, hps));
+  const hasRedAlertCondition = (pctRounded >= 111 || pct >= 110.999999 || pct > 110);
+  const isRedAlert = !isBypassed && !isKembaliHps100 && hasRedAlertCondition;
+  // Jika timpang di atas 110% (atau 111% ke atas) dan koreksi tidak dihilangkan:
+  // default 110% dari HPS, atau 100% dari HPS jika tombol Kembali Ke HPS diaktifkan
+  const negoSat = (!isBypassed && hasRedAlertCondition)
+    ? (isKembaliHps100 ? hps : (hps * 1.1))
+    : (it.nego !== null && it.nego !== undefined && !isNaN(Number(it.nego)) ? Number(it.nego) : (isBypassed ? pen : Math.min(pen, hps)));
   const jmlNego = vol * negoSat;
-  return { isTimpang, isRedAlert, pct, negoSat, jmlNego };
+  return { isTimpang, isRedAlert, hasRedAlertCondition, pct, negoSat, jmlNego, isBypassed };
 }
 
 function applyAutoNegoCorrectionToItems() {
@@ -2576,6 +2625,29 @@ function syncTotalSelisihDownloadButtons() {
     if (show) ftrBtn.classList.remove("hidden");
     else ftrBtn.classList.add("hidden");
   }
+  let is100Active = false;
+  const kbBtn = document.getElementById("btn-kembali-ke-hps");
+  if (kbBtn) {
+    is100Active = Array.isArray(state.items) && state.items.some((it) => {
+      const info = getItemNegoAndTimpangStatus(it);
+      return Boolean(info && info.hasRedAlertCondition && it.koreksiKeHps100);
+    });
+    if (is100Active) {
+      kbBtn.textContent = "HPS 100%";
+      kbBtn.className = "px-3 py-1.5 text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white rounded cursor-pointer";
+    } else {
+      kbBtn.textContent = "HPS 110%";
+      kbBtn.className = "px-3 py-1.5 text-xs font-semibold bg-slate-600 hover:bg-slate-500 text-white rounded cursor-pointer";
+    }
+  }
+  const thNegoSat = document.getElementById("th-nego-sat");
+  const thJmlNego = document.getElementById("th-jml-nego");
+  if (thNegoSat) {
+    thNegoSat.textContent = is100Active ? "Negosiasi Sat. 100%" : "Negosiasi Sat. 110%";
+  }
+  if (thJmlNego) {
+    thJmlNego.textContent = is100Active ? "Jumlah Negosiasi 100%" : "Jumlah Negosiasi 110%";
+  }
 }
 
 function hasNonZeroSelisih() {
@@ -2624,7 +2696,6 @@ function renderItemsTable() {
         <tr class="bg-slate-100 font-bold">
           <td class="border p-1.5 text-center">${it.no}</td>
           <td class="border p-1.5" colspan="${headerColspan}"><input type="text" value="${it.uraian}" class="w-full bg-transparent font-bold" onchange="updateItem(${idx}, 'uraian', this.value)"></td>
-          <td class="border p-1.5 text-center"><button onclick="removeItem(${idx})" class="text-red-500 hover:underline">x</button></td>
         </tr>
       `;
     }
@@ -2635,6 +2706,8 @@ function renderItemsTable() {
     const pct = negoInfo.pct;
     const isTimpang = negoInfo.isTimpang;
     const isRedAlert = negoInfo.isRedAlert;
+    const isBypassed = negoInfo.isBypassed;
+    const showKoreksiBtn = Boolean(negoInfo.hasRedAlertCondition);
     let statusBadge = `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Wajar</span>`;
     if (isTimpang) statusBadge = `<span class="px-1.5 py-0.5 rounded ${isRedAlert ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'} font-bold">Timpang</span>`;
     else if (pct < 80) statusBadge = `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Rendah</span>`;
@@ -2644,7 +2717,13 @@ function renderItemsTable() {
       : "border p-1.5 text-right bg-emerald-50/50 font-medium";
 
     const selisihCellHtml = showSelisihCol
-      ? `<td class="border p-1.5 text-right bg-sky-50/50 font-medium">${fmtRp(jmlPen - jmlNego)}</td>`
+      ? `<td class="border p-1.5 w-24 max-w-[96px] text-right bg-sky-50/50 font-medium whitespace-nowrap">${fmtRp(jmlPen - jmlNego)}</td>`
+      : ``;
+
+    const koreksiToggleBtnHtml = showKoreksiBtn
+      ? (isBypassed
+          ? `<button type="button" onclick="toggleItemKoreksi(${idx})" title="Koreksi dihilangkan (klik untuk mengaktifkan kembali)" class="px-2 py-0.5 text-[11px] font-bold bg-orange-500 hover:bg-orange-400 text-white rounded cursor-pointer whitespace-nowrap">&#10003; Koreksi</button>`
+          : `<button type="button" onclick="toggleItemKoreksi(${idx})" title="Hilangkan koreksi otomatis pada baris ini" class="px-2 py-0.5 text-[11px] font-bold bg-red-600 hover:bg-red-500 text-white rounded cursor-pointer whitespace-nowrap">&#10007; Koreksi</button>`)
       : ``;
 
     return `
@@ -2662,26 +2741,26 @@ function renderItemsTable() {
         <td class="border p-1.5 text-center">${pct.toFixed(2)}%</td>
         <td class="border p-1.5 text-center">${statusBadge}</td>
         ${selisihCellHtml}
-        <td class="border p-1.5 text-center"><button onclick="removeItem(${idx})" class="text-red-500 hover:underline">x</button></td>
+        <td class="border p-1.5 text-center">
+          ${koreksiToggleBtnHtml}
+        </td>
       </tr>
     `;
   }).join('');
 
   const tot = computeTotals();
   const subSelisihTd = showSelisihCol
-    ? `<td class="border p-2 text-right bg-sky-50">${fmtRp(tot.subPen - tot.subNego)}</td>`
+    ? `<td class="border p-1.5 w-24 max-w-[96px] text-right bg-sky-50 whitespace-nowrap">${fmtRp(tot.subPen - tot.subNego)}</td>`
     : ``;
   const ppnSelisihTd = showSelisihCol
-    ? `<td class="border p-2 text-right bg-sky-50">${fmtRp(tot.ppnPen - tot.ppnNego)}</td>`
+    ? `<td class="border p-1.5 w-24 max-w-[96px] text-right bg-sky-50 whitespace-nowrap">${fmtRp(tot.ppnPen - tot.ppnNego)}</td>`
     : ``;
   const totSelisihTd = showSelisihCol
-    ? `<td class="border p-2 bg-sky-100">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-right flex-1">
-            <div>${fmtRp(tot.totPen - tot.totNego)}</div>
-            <div class="text-[10px] font-normal text-slate-700 mt-0.5">Total Selisih Negosiasi dan Penawaran</div>
-          </div>
-          ${hasOver110OrRedAlert ? `<button type="button" id="btn-footer-download-selisih" onclick="downloadTotalSelisihXlsx()" title="Download Total Selisih Negosiasi dan Penawaran (.pdf)" class="no-print shrink-0 px-2 py-1 text-[10px] font-semibold bg-sky-700 hover:bg-sky-600 text-white rounded cursor-pointer">Download</button>` : ``}
+    ? `<td class="border p-1.5 w-24 max-w-[96px] bg-sky-100 text-right">
+        <div class="flex flex-col items-end gap-1">
+          <div class="whitespace-nowrap">${fmtRp(tot.totPen - tot.totNego)}</div>
+          <div class="text-[9px] leading-tight font-normal text-slate-700">Selisih Nego</div>
+          ${hasOver110OrRedAlert ? `<button type="button" id="btn-footer-download-selisih" onclick="downloadTotalSelisihXlsx()" title="Download Total Selisih Negosiasi dan Penawaran (.pdf)" class="no-print px-1.5 py-0.5 text-[9px] font-semibold bg-sky-700 hover:bg-sky-600 text-white rounded cursor-pointer">Download</button>` : ``}
         </div>
       </td>`
     : ``;
@@ -2696,7 +2775,6 @@ function renderItemsTable() {
       <td class="border p-2 text-right bg-emerald-50">${fmtRp(tot.subNego)}</td>
       <td colspan="2" class="border p-2"></td>
       ${subSelisihTd}
-      <td class="border p-2"></td>
     </tr>
     <tr>
       <td colspan="5" class="border p-2 text-right">PPN 11 %</td>
@@ -2707,7 +2785,6 @@ function renderItemsTable() {
       <td class="border p-2 text-right bg-emerald-50">${fmtRp(tot.ppnNego)}</td>
       <td colspan="2" class="border p-2"></td>
       ${ppnSelisihTd}
-      <td class="border p-2"></td>
     </tr>
     <tr class="bg-slate-200 text-slate-900">
       <td colspan="5" class="border p-2 text-right">T O T A L</td>
@@ -2719,10 +2796,66 @@ function renderItemsTable() {
       <td class="border p-2 text-center">${tot.pctPen.toFixed(2)}%</td>
       <td class="border p-2 text-center">${tot.totPen <= state.nilaiHps ? 'Memenuhi Syarat' : 'Tidak Memenuhi Syarat'}</td>
       ${totSelisihTd}
-      <td class="border p-2"></td>
     </tr>
   `;
   syncTotalSelisihDownloadButtons();
+}
+
+let _pendingHilangkanKoreksiIdx = null;
+
+function applyToggleItemKoreksi(idx) {
+  const it = state.items[idx];
+  if (!it) return;
+  const hasVol = it.vol !== null && it.vol !== undefined && !isNaN(Number(it.vol));
+  if (!hasVol) return;
+  it.bypassAutoKoreksi = !Boolean(it.bypassAutoKoreksi);
+  if (it.bypassAutoKoreksi) {
+    it.nego = Number(it.pen) || 0;
+  } else {
+    const info = getItemNegoAndTimpangStatus(it);
+    if (info.isTimpang) {
+      it.nego = info.negoSat;
+    } else {
+      const hps = Number(it.hps) || 0;
+      const penVal = Number(it.pen) || 0;
+      it.nego = Math.min(penVal, hps);
+    }
+  }
+  syncAll();
+}
+
+function openHilangkanKoreksiConfirmModal(idx) {
+  _pendingHilangkanKoreksiIdx = idx;
+  const modal = document.getElementById("modal-hilangkan-koreksi-confirm");
+  const msgEl = document.getElementById("hilangkan-koreksi-confirm-message");
+  if (msgEl) msgEl.textContent = "Penyedia bisa membuktikan penawaran melebih HPS 110% ?";
+  if (modal) modal.classList.remove("hidden");
+}
+
+function cancelHilangkanKoreksiConfirmModal() {
+  _pendingHilangkanKoreksiIdx = null;
+  const modal = document.getElementById("modal-hilangkan-koreksi-confirm");
+  if (modal) modal.classList.add("hidden");
+}
+
+function acceptHilangkanKoreksiConfirmModal() {
+  const idx = _pendingHilangkanKoreksiIdx;
+  cancelHilangkanKoreksiConfirmModal();
+  if (idx !== null && idx !== undefined) {
+    applyToggleItemKoreksi(idx);
+  }
+}
+
+function toggleItemKoreksi(idx) {
+  const it = state.items[idx];
+  if (!it) return;
+  const hasVol = it.vol !== null && it.vol !== undefined && !isNaN(Number(it.vol));
+  if (!hasVol) return;
+  if (!Boolean(it.bypassAutoKoreksi)) {
+    openHilangkanKoreksiConfirmModal(idx);
+  } else {
+    applyToggleItemKoreksi(idx);
+  }
 }
 
 function updateItem(idx, key, val) {
@@ -2730,7 +2863,11 @@ function updateItem(idx, key, val) {
   const it = state.items[idx];
   const hasVol = it && it.vol !== null && it.vol !== undefined && !isNaN(Number(it.vol));
   if (hasVol) {
-    if (key === 'pen' || key === 'hps' || key === 'vol') {
+    if (it.bypassAutoKoreksi) {
+      if (key === 'pen') {
+        it.nego = Number(val) || 0;
+      }
+    } else if (key === 'pen' || key === 'hps' || key === 'vol') {
       const info = getItemNegoAndTimpangStatus(it);
       if (info.isTimpang) {
         it.nego = info.negoSat;
@@ -2764,7 +2901,7 @@ function downloadTotalSelisihPdf() {
   const totalNegoVal = Number(tot.totNego) || 0;
   const totalSelisihVal = Number(tot.totPen - tot.totNego) || 0;
   const pctHpsVal = Number(tot.pctPen) || 0;
-  const kesimpulanVal = '<strong>Memenuhi Syarat</strong> <span style="font-weight:normal;">(Jika Menyetujui Kenaikan Negosiasi Harga Satuan Maksimal 110% dari HPS)</span>';
+  const kesimpulanVal = '<strong>Memenuhi Syarat</strong>';
 
   const printStage = document.getElementById('print-all-stage');
   if (!printStage) return;
@@ -2863,6 +3000,65 @@ function downloadTotalSelisihPdf() {
       renderPreview();
     }, 1500);
   }, 60);
+}
+
+
+function applyKembaliKeHpsToggle() {
+  if (!Array.isArray(state.items)) return;
+  let anyChanged = false;
+  state.items.forEach((it) => {
+    const hasVol = it && it.vol !== null && it.vol !== undefined && !isNaN(Number(it.vol));
+    if (!hasVol) return;
+    const info = getItemNegoAndTimpangStatus(it);
+    if (info && info.hasRedAlertCondition) {
+      it.bypassAutoKoreksi = false;
+      it.koreksiKeHps100 = !Boolean(it.koreksiKeHps100);
+      const nextInfo = getItemNegoAndTimpangStatus(it);
+      it.nego = nextInfo.negoSat;
+      anyChanged = true;
+    }
+  });
+  if (anyChanged) {
+    syncAll();
+  }
+}
+
+function openHpsKoreksiConfirmModal(msg) {
+  const modal = document.getElementById("modal-hps-koreksi-confirm");
+  const msgEl = document.getElementById("hps-koreksi-confirm-message");
+  if (msgEl) msgEl.textContent = msg;
+  if (modal) modal.classList.remove("hidden");
+}
+
+function cancelHpsKoreksiConfirmModal() {
+  const modal = document.getElementById("modal-hps-koreksi-confirm");
+  if (modal) modal.classList.add("hidden");
+}
+
+function acceptHpsKoreksiConfirmModal() {
+  cancelHpsKoreksiConfirmModal();
+  applyKembaliKeHpsToggle();
+}
+
+function kembaliKeHps() {
+  if (!Array.isArray(state.items)) return;
+  const hasTarget = state.items.some((it) => {
+    const hasVol = it && it.vol !== null && it.vol !== undefined && !isNaN(Number(it.vol));
+    if (!hasVol) return false;
+    const info = getItemNegoAndTimpangStatus(it);
+    return Boolean(info && info.hasRedAlertCondition);
+  });
+  if (!hasTarget) return;
+
+  const isCurrently100 = state.items.some((it) => {
+    const info = getItemNegoAndTimpangStatus(it);
+    return Boolean(info && info.hasRedAlertCondition && it.koreksiKeHps100);
+  });
+
+  const nextMsg = isCurrently100
+    ? "Negosiasi akan di tetapkan dengan HPS 110%"
+    : "Negosiasi akan di tetapkan dengan HPS 100%";
+  openHpsKoreksiConfirmModal(nextMsg);
 }
 
 function downloadTotalSelisihXlsx() {
@@ -3886,42 +4082,53 @@ function buildAllDocuments() {
       html: `
         <div class="paper-a4">
           ${kopSuratHtml()}
-          <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:8px;">BERITA ACARA KLARIFIKASI TEKNIS DAN NEGOSIASI PENAWARAN</div>
+          <div style="text-align:center; font-weight:bold; margin-bottom:10px;">
+            <div style="font-size:12.5pt; text-transform:uppercase;">BERITA ACARA KLARIFIKASI TEKNIS DAN NEGOSIASI PENAWARAN</div>
+            <div style="margin-top:4px;">Nomor : ${jBahn.nomor}</div>
+            <div>Tanggal : ${jBahn.dt.full}</div>
+          </div>
           <table class="no-border-table" style="width:100%; margin-bottom:8px;">
-            <tr><td style="width:140px;">Nomor</td><td style="width:10px;">:</td><td>${jBahn.nomor}</td></tr>
-            <tr><td>Tanggal</td><td>:</td><td>${jBahn.dt.full}</td></tr>
-            <tr><td>Nama Kegiatan</td><td>:</td><td>${state.kegiatan}</td></tr>
+            <tr><td style="width:155px;">Nama Kegiatan</td><td style="width:12px;">:</td><td>${state.kegiatan}</td></tr>
             <tr><td>Nama Pekerjaan</td><td>:</td><td>${state.pekerjaan}</td></tr>
             <tr><td>Metode Pengadaan</td><td>:</td><td>${state.metode}</td></tr>
             <tr><td>Kualifikasi Usaha</td><td>:</td><td>${state.kualifikasiUsaha}</td></tr>
-            <tr><td>Sumber Dana</td><td>:</td><td>${state.sumberDana}</td></tr>
+            <tr><td>Sumber Dana / TA</td><td>:</td><td>${state.sumberDana} / ${state.tahun}</td></tr>
           </table>
-          <p style="text-align:justify;">
-            Pada hari ini dimulai pukul ${jUnd.waktu}, bertempat di Ruangan ${state.bpbj} Kabupaten Kutai Timur Kawasan Pusat Perkantoran Bukit Pelangi Sangatta pada Ruangan Bagian Pengadaan Barang dan Jasa, PEJABAT PENGADAAN, telah mengadakan Negosiasi Harga yang dihadiri oleh peserta Pengadaan Langsung atas Penawaran:
+          <p style="text-align:justify; text-indent:24px; margin-bottom:8px;">
+            Pada hari ini ${jBahn.dt.hari} tanggal ${jBahn.dt.tglTerbilang} bulan ${jBahn.dt.bulan} tahun ${jBahn.dt.tahunTerbilang} (${jBahn.dt.full}), dimulai pukul ${jUnd.waktu || '-'}, bertempat di ruang ${state.bpbj}, ${state.daerah}, yang beralamat di Kawasan Pusat Pemerintahan Bukit Pelangi, Sangatta, kami yang bertanda tangan di bawah ini selaku Pejabat Pengadaan yang ditetapkan berdasarkan Surat Keputusan Kepala ${state.skpd} ${state.daerah} Nomor: ${state.skPp} tanggal ${state.tglSkPp}, telah melaksanakan Klarifikasi Teknis dan Negosiasi Penawaran untuk paket pekerjaan <strong>${state.pekerjaan}</strong> dengan penyedia jasa sebagai berikut:
           </p>
-          <table class="no-border-table" style="width:100%; margin-left:10px; margin-bottom:8px;">
-            <tr><td style="width:140px;">Nama Perusahaan</td><td style="width:10px;">:</td><td><strong>${state.namaPerusahaan}</strong></td></tr>
-            <tr><td>Alamat</td><td>:</td><td>${state.alamatPerusahaan}</td></tr>
+          <table class="no-border-table" style="width:100%; margin-left:16px; margin-bottom:8px;">
+            <tr><td style="width:145px;">Nama Perusahaan</td><td style="width:12px;">:</td><td><strong>${state.namaPerusahaan}</strong></td></tr>
+            <tr><td>Alamat Perusahaan</td><td>:</td><td>${state.alamatPerusahaan}</td></tr>
             <tr><td>NPWP</td><td>:</td><td>${state.npwp}</td></tr>
-            <tr><td>Harga Penawaran</td><td>:</td><td><strong>Rp. ${fmtRp(tot.totPen)}</strong></td></tr>
+            <tr><td>Harga Penawaran</td><td>:</td><td><strong>Rp ${fmtRp(tot.totPen)}</strong></td></tr>
             <tr><td>Terbilang</td><td>:</td><td><em>${terbilangRupiah(tot.totPen)}</em></td></tr>
           </table>
-          <p>Setelah diadakan Negosiasi Harga Penawaran oleh Pejabat Pengadaan dan telah disetujui oleh calon pelaksana, maka Harga Penawaran tersebut menjadi :</p>
-          <div style="border:1.5px solid #000; padding:8px 12px; margin:8px 0; background:#f9fafb;">
-            <div style="font-size:12pt; font-weight:bold;">Rp. ${fmtRp(tot.totNego)}</div>
+          <p style="text-align:justify; margin-bottom:6px;">
+            Setelah dilakukan klarifikasi teknis dan negosiasi harga penawaran oleh Pejabat Pengadaan dan disetujui oleh penyedia jasa, maka harga penawaran hasil negosiasi ditetapkan menjadi:
+          </p>
+          <div style="border:1.5px solid #000; padding:8px 12px; margin:8px 0 10px 0; background:#f9fafb;">
+            <div><strong>Harga Hasil Negosiasi : Rp ${fmtRp(tot.totNego)}</strong></div>
             <div>Terbilang : <strong><em>${terbilangRupiah(tot.totNego)}</em></strong></div>
           </div>
-          <p>Adapun perincian perubahan hasil negosiasi sebagaimana terlampir.<br>Demikian Berita Acara Hasil Negosiasi Penawaran ini dibuat dengan penuh rasa tanggung jawab untuk dapat dipergunakan sebagaimana mestinya.</p>
+          <p style="text-align:justify; margin-bottom:8px;">
+            Rincian klarifikasi teknis dan perubahan harga hasil negosiasi tercantum dalam lampiran yang merupakan bagian tidak terpisahkan dari Berita Acara ini.
+          </p>
+          <p style="text-align:justify; text-indent:24px;">
+            Demikian Berita Acara Klarifikasi Teknis dan Negosiasi Penawaran ini dibuat dengan penuh rasa tanggung jawab untuk dipergunakan sebagaimana mestinya.
+          </p>
           <table class="no-border-table" style="width:100%; margin-top:18px;">
             <tr>
               <td style="width:50%; text-align:center;">
-                <div>Setuju Penyedia Jasa ;</div>
+                <div>Menyetujui,</div>
+                <div>Penyedia Jasa</div>
                 <div><strong>${state.namaPerusahaan}</strong></div>
                 <div style="height:50px;"></div>
                 <div><strong><u>${state.namaPimpinan}</u></strong></div>
                 <div>${state.jabatanPimpinan}</div>
               </td>
               <td style="width:50%; text-align:center;">
+                <div>Sangatta, ${jBahn.dt.full}</div>
                 <div><strong>PEJABAT PENGADAAN</strong></div>
                 <div>${state.kegiatan}</div>
                 <div style="height:50px;"></div>
@@ -4874,7 +5081,8 @@ function parseXmlToState(xmlStr) {
         vol: volVal,
         hps: hpsRaw === '' ? 0 : Number(hpsRaw),
         pen: penRaw === '' ? 0 : Number(penRaw),
-        nego: negoRaw === '' ? 0 : Number(negoRaw)
+        nego: negoRaw === '' ? 0 : Number(negoRaw),
+        bypassAutoKoreksi: inNode.getAttribute('bypassAutoKoreksi') === 'true'
       };
     });
   }
@@ -4991,7 +5199,7 @@ function saveXml() {
     const jPen = isHeader ? 0 : (Number(it.vol || 0) * Number(it.pen || 0));
     const jNego = isHeader ? 0 : (Number(it.vol || 0) * Number(it.nego || 0));
     return `
-      <item no="${escapeXml(it.no)}" isHeader="${isHeader ? 'true' : 'false'}">
+      <item no="${escapeXml(it.no)}" isHeader="${isHeader ? 'true' : 'false'}" bypassAutoKoreksi="${it.bypassAutoKoreksi ? 'true' : 'false'}">
         <uraian>${escapeXml(it.uraian)}</uraian>
         <satuan>${escapeXml(it.sat)}</satuan>
         <volume>${isHeader ? '' : escapeXml(it.vol)}</volume>
