@@ -199,7 +199,7 @@
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div>
-          <h1 class="text-sm sm:text-base font-bold leading-tight">Evaluasi Non-Tender Konstruksi</h1>
+          <h1 class="text-sm sm:text-base font-bold leading-tight">Evaluasi Non-Tender</h1>
           
         </div>
       </div>
@@ -226,7 +226,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="upload-status" class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full hidden"></span>
-          <label for="inp-bulk-folder" class="px-3 py-1 text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white rounded-md transition cursor-pointer inline-flex items-center gap-1.5 shadow-xs" title="Pilih folder yang berisi file HPS, Penawaran, Jadwal, Dokmil, Kualifikasi, dan Summary">
+          <label for="inp-bulk-folder" class="px-3 py-1 text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white rounded-md transition cursor-pointer inline-flex items-center gap-1.5 shadow-xs" title="Pilih folder yang berisi berkas HPS, Penawaran, Jadwal, Dokmil, Kualifikasi, dan Summary">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
             Upload Folder
             <input id="inp-bulk-folder" type="file" webkitdirectory directory multiple class="hidden" onchange="handleBulkFolderUpload(event)">
@@ -246,37 +246,37 @@
         <span id="upload-seq-text">Urutan Upload wajib berurutan: Urutan 1 (Upload File HPS) harus diunggah terlebih dahulu sebelum lanjut ke Urutan 2.</span>
         <span id="upload-seq-progress" class="font-mono text-[11px] text-sky-700">0 / 5 Selesai</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 hidden">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <label id="slot-hps" onclick="return checkUploadStepAllowed('hps', event)" class="upload-slot border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-lg p-3 cursor-pointer transition bg-slate-50 flex flex-col justify-between">
-          <span class="text-[10px] font-bold uppercase text-blue-700">Urutan 1</span>
+          <span class="text-[10px] font-bold uppercase text-blue-700">URUTAN 1</span>
           <span class="text-xs font-semibold text-slate-700 mt-0.5">Upload File HPS (.xlsx / .csv)</span>
           <span id="lbl-hps" class="text-[11px] text-slate-500 mt-1 truncate">Pilih file HPS...</span>
           <input id="inp-hps" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleHpsUpload(event)">
         </label>
 
         <label id="slot-pen" onclick="return checkUploadStepAllowed('pen', event)" class="upload-slot border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-lg p-3 cursor-pointer transition bg-slate-50 flex flex-col justify-between">
-          <span class="text-[10px] font-bold uppercase text-slate-500">Urutan 2</span>
+          <span class="text-[10px] font-bold uppercase text-slate-500">URUTAN 2</span>
           <span class="text-xs font-semibold text-slate-700 mt-0.5">Upload Penawaran (.xlsx / .csv)</span>
           <span id="lbl-pen" class="text-[11px] text-slate-500 mt-1 truncate">Pilih rincian penawaran...</span>
           <input id="inp-pen" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handlePenawaranUpload(event)">
         </label>
 
         <label id="slot-dokmil" onclick="return checkUploadStepAllowed('dokmil', event)" class="upload-slot border-2 border-dashed border-indigo-300 hover:border-indigo-500 rounded-lg p-3 cursor-pointer transition bg-indigo-50/40 flex flex-col justify-between">
-          <span class="text-[10px] font-bold uppercase text-indigo-700">Urutan 3</span>
+          <span class="text-[10px] font-bold uppercase text-indigo-700">URUTAN 3</span>
           <span class="text-xs font-semibold text-indigo-900 mt-0.5">Upload Dokmil (.pdf)</span>
           <span id="lbl-dokmil" class="text-[11px] text-indigo-700 mt-1 truncate">Pilih PDF Dokmil...</span>
           <input id="inp-dokmil" type="file" accept=".pdf" class="hidden" onchange="handleDokmilPdfUpload(event)">
         </label>
 
         <label id="slot-kual" onclick="return checkUploadStepAllowed('kual', event)" class="upload-slot border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-lg p-3 cursor-pointer transition bg-slate-50 flex flex-col justify-between">
-          <span class="text-[10px] font-bold uppercase text-slate-500">Urutan 4</span>
+          <span class="text-[10px] font-bold uppercase text-slate-500">URUTAN 4</span>
           <span class="text-xs font-semibold text-slate-700 mt-0.5">Upload Kualifikasi SIKAP (.pdf)</span>
           <span id="lbl-kual" class="text-[11px] text-slate-500 mt-1 truncate">Pilih PDF Kualifikasi...</span>
           <input id="inp-kual" type="file" accept=".pdf" class="hidden" onchange="handleKualifikasiPdfUpload(event)">
         </label>
 
         <label id="slot-sum" onclick="return checkUploadStepAllowed('sum', event)" class="upload-slot border-2 border-dashed border-emerald-400 hover:border-emerald-600 rounded-lg p-3 cursor-pointer transition bg-emerald-50/40 flex flex-col justify-between">
-          <span class="text-[10px] font-bold uppercase text-emerald-700">Urutan 5</span>
+          <span class="text-[10px] font-bold uppercase text-emerald-700">URUTAN 5</span>
           <span class="text-xs font-semibold text-emerald-900 mt-0.5">Upload Summary Report (.pdf)</span>
           <span id="lbl-sum" class="text-[11px] text-emerald-700 mt-1 truncate">Pilih PDF Summary Report...</span>
           <input id="inp-sum" type="file" accept=".pdf" class="hidden" onchange="handleSummaryPdfUpload(event)">
@@ -293,7 +293,7 @@
           Kembali
         </button>
         <button id="btn-step-action" type="button" onclick="handleStepBannerAction()" class="px-2.5 py-1 text-[11px] font-bold bg-amber-700 hover:bg-amber-600 text-white rounded cursor-pointer">
-        Lanjut Tahap Berikutnya
+        Lanjut
       </button>
         <button type="button" id="btn-guard-save-xml" onclick="saveXml()" class="hidden px-2.5 py-1 text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded cursor-pointer">
           Save as XML
@@ -305,16 +305,16 @@
     </div>
     <div class="flex flex-wrap gap-1.5 border-b border-slate-300 mb-4">
       <button onclick="switchTab('tab-master')" id="btn-tab-master" class="tab-btn px-4 py-2 text-xs font-bold rounded-t-lg bg-white text-blue-700 border border-b-0 border-slate-300 cursor-pointer">
-        Edit Sheet Master & Jadwal
+        Data & Jadwal
       </button>
       <button onclick="switchTab('tab-aritmatik')" id="btn-tab-aritmatik" class="tab-btn px-4 py-2 text-xs font-semibold rounded-t-lg bg-slate-200 text-slate-700 hover:bg-slate-300 cursor-pointer">
-        Edit Koreksi Aritmatik & Negoisasi
+        Aritmatik
       </button>
       <button onclick="switchTab('tab-evaluasi')" id="btn-tab-evaluasi" class="tab-btn px-4 py-2 text-xs font-semibold rounded-t-lg bg-slate-200 text-slate-700 hover:bg-slate-300 cursor-pointer">
-        Edit Checklist Adm, Kualifikasi, Teknis & SKP
+        Adm, Kualifikasi & Teknis
       </button>
       <button onclick="switchTab('tab-preview')" id="btn-tab-preview" class="tab-btn px-4 py-2 text-xs font-semibold rounded-t-lg bg-slate-200 text-slate-700 hover:bg-slate-300 cursor-pointer">
-        Pratinjau & Cetak 20 Sheet
+        Tinjau & Cetak
       </button>
       <button onclick="switchTab('tab-rekap-pl')" id="btn-tab-rekap-pl" class="tab-btn px-4 py-2 text-xs font-semibold rounded-t-lg bg-slate-200 text-slate-700 hover:bg-slate-300 cursor-pointer">
         Rekap PL
@@ -326,11 +326,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-white p-5 rounded-xl border border-slate-300 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
-            <h3 class="text-sm font-bold text-slate-800">Data Instansi &amp; Paket Pekerjaan (Sheet Master)</h3>
-            <label class="px-2.5 py-1 text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded cursor-pointer">
-              Upload Form
-              <input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleUploadInstansiPaketExcel(event)">
-            </label>
+            <h3 class="text-sm font-bold text-slate-800">Data Instansi &amp; Paket Pekerjaan</h3>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="sm:col-span-2">
@@ -477,12 +473,11 @@
       </div>
 
       <div class="bg-white p-5 rounded-xl border border-slate-300 shadow-sm">
-        <h3 class="text-sm font-bold text-slate-800 border-b pb-2 mb-3">Nomor Surat & Jadwal Tahapan (Sheet Master Baris 27–42)</h3>
+        <h3 class="text-sm font-bold text-slate-800 border-b pb-2 mb-3">Nomor Surat & Jadwal</h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-4">
           <div>
-            <label class="font-semibold text-slate-600">Nomor Registrasi Surat (Angka)</label>
+            <label class="font-semibold text-slate-600">Nomor Surat</label>
             <input id="nomorSuratAngka" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0000" class="w-full mt-1 border rounded px-2.5 py-1.5 font-mono" oninput="syncAll()">
-            <p class="text-[11px] text-slate-500 mt-1">Default <span class="font-mono font-semibold">0000</span> bila belum diisi; ketik angka untuk mengubah.</p>
           </div>
           <div class="flex items-center">
             <div class="w-full bg-slate-50 border border-slate-200 rounded px-3 py-2">
@@ -828,6 +823,81 @@
           <span class="px-3 py-1 bg-white border border-slate-300 rounded-t font-semibold text-[#5e3585] shadow-2xs">Form_Responses ▾</span>
         </div>
         <span id="gsheet-db-row-count" class="text-slate-600 font-medium">0 baris data</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP DATA BERHASIL DIMUAT (UPLOAD XML) -->
+  <div id="modal-data-berhasil-dimuat" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4" onclick="if(event.target===this) closeDataBerhasilDimuatModal()">
+    <div class="bg-white rounded-xl border border-slate-300 shadow-xl max-w-md w-full overflow-hidden">
+      <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="text-xs font-bold text-slate-800">Data Berhasil dimuat</div>
+        <button type="button" onclick="closeDataBerhasilDimuatModal()" class="text-slate-500 hover:text-slate-800 text-xs font-bold px-2 py-0.5 rounded cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-4 text-xs text-slate-700 leading-relaxed whitespace-pre-line">
+        <p id="data-berhasil-dimuat-message" class="font-medium text-slate-800"></p>
+        <div class="flex justify-end">
+          <button type="button" onclick="closeDataBerhasilDimuatModal()" class="px-4 py-1.5 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded cursor-pointer">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP REKAP DATA (KIRIM REKAP) -->
+  <div id="modal-rekap-data-alert" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4" onclick="if(event.target===this) closeRekapDataAlertModal()">
+    <div class="bg-white rounded-xl border border-slate-300 shadow-xl max-w-md w-full overflow-hidden">
+      <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="text-xs font-bold text-slate-800">Rekap Data</div>
+        <button type="button" onclick="closeRekapDataAlertModal()" class="text-slate-500 hover:text-slate-800 text-xs font-bold px-2 py-0.5 rounded cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-4 text-xs text-slate-700 leading-relaxed whitespace-pre-line">
+        <p id="rekap-data-alert-message" class="font-medium text-slate-800"></p>
+        <div class="flex justify-end">
+          <button type="button" onclick="closeRekapDataAlertModal()" class="px-4 py-1.5 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded cursor-pointer">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP KONFIRMASI SIMPAN XML -->
+  <div id="modal-simpan-xml-confirm" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4" onclick="if(event.target===this) cancelSimpanXmlConfirmModal()">
+    <div class="bg-white rounded-xl border border-slate-300 shadow-xl max-w-md w-full overflow-hidden">
+      <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="text-xs font-bold text-slate-800">Simpan Data</div>
+        <button type="button" onclick="cancelSimpanXmlConfirmModal()" class="text-slate-500 hover:text-slate-800 text-xs font-bold px-2 py-0.5 rounded cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-4 text-xs text-slate-700 leading-relaxed">
+        <p id="simpan-xml-confirm-message" class="font-medium text-slate-800">Apakah Anda ingin menyimpan file XML terlebih dahulu sebelum lanjut ke Rekap PL?</p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="cancelSimpanXmlConfirmModal()" class="px-3.5 py-1.5 text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 rounded cursor-pointer">
+            Batal
+          </button>
+          <button type="button" onclick="acceptSimpanXmlConfirmModal()" class="px-4 py-1.5 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded cursor-pointer">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP LENGKAPI DATA -->
+  <div id="modal-lengkapi-data" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4" onclick="if(event.target===this) closeLengkapiDataModal()">
+    <div class="bg-white rounded-xl border border-slate-300 shadow-xl max-w-md w-full overflow-hidden">
+      <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="text-xs font-bold text-slate-800">Data Belum lengkap</div>
+        <button type="button" onclick="closeLengkapiDataModal()" class="text-slate-500 hover:text-slate-800 text-xs font-bold px-2 py-0.5 rounded cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-4 text-xs text-slate-700 leading-relaxed">
+        <p id="lengkapi-data-message" class="font-medium text-slate-800"></p>
+        <div class="flex justify-end">
+          <button type="button" onclick="closeLengkapiDataModal()" class="px-4 py-1.5 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded cursor-pointer">
+            OK
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -2041,14 +2111,14 @@ async function handleBulkFolderUpload(e) {
   const matchedKeys = UPLOAD_SEQUENCE.filter(k => Boolean(matched[k]));
   if (matchedKeys.length === 0 && masterFormLoadedCount === 0) {
     alert(
-      'Tidak ditemukan file yang sesuai aturan nama & format di dalam folder tersebut.\n\n' +
-      'Aturan file yang dikenali:\n' +
-      '- HPS: nama mengandung HPS (.xlsx / .xls / .csv)\n' +
-      '- Penawaran: nama diawali penawaran- (.xlsx)\n' +
-      '- Kualifikasi: nama diawali Kualifikasi- (.pdf)\n' +
-      '- Summary: nama mengandung Summary- (.pdf)\n' +
-      '- Dokmil: nama mengandung dokmil atau isi sama dengan Dokmil (.pdf)\n' +
-      '- Data Isian Form: file Excel (.xlsx/.xls/.csv) berisi label SKPD, BPBJ, Daerah, SK PP, PP, PPK, dll.'
+      'Tidak ditemukan berkas yang sesuai dengan aturan nama dan format di dalam folder tersebut.\n\n' +
+      'Aturan berkas yang dikenali:\n' +
+      '- HPS: nama berkas mengandung HPS (.xlsx / .xls / .csv)\n' +
+      '- Penawaran: nama berkas diawali penawaran- (.xlsx)\n' +
+      '- Kualifikasi: nama berkas diawali Kualifikasi- (.pdf)\n' +
+      '- Summary: nama berkas mengandung Summary- (.pdf)\n' +
+      '- Dokmil: nama berkas mengandung dokmil atau isi berkas sesuai Dokmil (.pdf)\n' +
+      '- Data Isian Form: berkas Excel (.xlsx/.xls/.csv) yang memuat label SKPD, BPBJ, Daerah, SK PP, PP, PPK, dan lainnya.'
     );
     if (e && e.target) e.target.value = '';
     return;
@@ -2089,9 +2159,9 @@ async function handleBulkFolderUpload(e) {
     : '';
 
   if (missingLabels.length === 0) {
-    showStatus(`Bulk Upload Folder berhasil: seluruh ${loadedCount}/5 file urutan${masterInfoNote} terisi otomatis!`);
+    showStatus(`Unggah folder berhasil: seluruh ${loadedCount}/5 berkas berurutan${masterInfoNote} telah terisi otomatis!`);
   } else {
-    showStatus(`Bulk Upload Folder: ${loadedCount}/5 file${masterInfoNote} terisi. Belum ditemukan di folder: ${missingLabels.join(', ')}`);
+    showStatus(`Unggah folder: ${loadedCount}/5 berkas${masterInfoNote} terisi. Belum ditemukan di folder: ${missingLabels.join(', ')}`);
   }
   renderBulkFolderContents(files, slotByFile, masterFormFileName);
   updateUploadSequenceUi();
@@ -4468,7 +4538,7 @@ function loadSavedDraft(e) {
       populateFormInputs();
       syncAll();
       showStatus(`Draf "${file.name}" berhasil dimuat dan siap diedit!`);
-      alert(`Draf "${file.name}" berhasil dimuat. Silakan edit data pada tab yang diinginkan.`);
+      openDataBerhasilDimuatModal(`Draf "${file.name}" berhasil dimuat. Silakan edit data pada tab yang diinginkan.`);
     } catch (err) {
       alert('Gagal memuat draf: ' + (err && err.message ? err.message : 'file tidak valid'));
     } finally {
@@ -4731,10 +4801,10 @@ function exportExcel() {
 
 const STEP_ORDER = ['tab-master', 'tab-aritmatik', 'tab-evaluasi', 'tab-preview', 'tab-rekap-pl'];
 const STEP_LABELS = {
-  'tab-master': '1. Edit Sheet Master & Jadwal',
-  'tab-aritmatik': '2. Edit Koreksi Aritmatik & Negoisasi',
-  'tab-evaluasi': '3. Edit Checklist Adm, Kualifikasi, Teknis & SKP',
-  'tab-preview': '4. Pratinjau & Cetak 20 Sheet',
+  'tab-master': '1. Data & Jadwal',
+  'tab-aritmatik': '2. Aritmatik',
+  'tab-evaluasi': '3. Adm, Kualifikasi & Teknis',
+  'tab-preview': '4. Tinjau & Cetak',
   'tab-rekap-pl': '5. Rekap PL'
 };
 
@@ -4845,7 +4915,7 @@ function getMissingForStep(tabId) {
   readFormInputs();
   const missing = [];
   if (!hasAnyUploadedFile()) {
-    missing.push('Lengkapi urutan Upload File Data: ' + getMissingUploadSlots().join(' -> '));
+    missing.push('Lengkapi Data Dahulu : 1. Upload File HPS (.xlsx / .csv) -> 2. Upload Penawaran (.xlsx / .csv) -> 3. Upload Jadwal / Tahapan -> 4. Upload Dokmil (.pdf) -> 5. Upload Kualifikasi SIKAP (.pdf) -> 6. Upload Summary Report (.pdf)');
   }
   if (tabId === 'tab-master') {
     return missing;
@@ -4905,16 +4975,18 @@ function updateStepGuardUi(blockedMsg = null) {
     textEl.textContent = blockedMsg;
   } else if (onRekapPl) {
     banner.className = 'mb-3 px-3.5 py-2 rounded-lg border border-purple-300 bg-purple-50 text-purple-900 text-xs font-semibold flex flex-wrap items-center justify-between gap-2';
-    textEl.textContent = 'Anda berada di tahapan Rekap PL. Klik tombol Kirim Rekap di kanan untuk mengirim data rekap.';
+    textEl.textContent = (state && state._rekapSudahDikirim)
+      ? 'Rekap Sudah Terkirim Silahkan Lihat Rekap Data'
+      : 'Kirim Rekapan Setelah Memeriksa Semua Data';
   } else if (onPreview) {
     banner.className = 'mb-3 px-3.5 py-2 rounded-lg border border-blue-300 bg-blue-50 text-blue-800 text-xs font-semibold flex flex-wrap items-center justify-between gap-2';
-    textEl.textContent = 'Anda berada di tahap Pratinjau & Cetak 20 Sheet. Klik tombol di kanan untuk mengunduh semua dokumen PDF.';
+    textEl.textContent = 'Anda berada di tahap Tinjau & Cetak. Klik tombol di kanan untuk mengunduh semua dokumen PDF.';
   } else if (!hasAnyUploadedFile()) {
     banner.className = 'mb-3 px-3.5 py-2 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 text-xs font-semibold flex flex-wrap items-center justify-between gap-2';
     textEl.textContent = 'Tahap Upload belum lengkap: unggah file secara berurutan (1. HPS -> 2. Penawaran -> 3. Dokmil PDF -> 4. Kualifikasi SIKAP PDF -> 5. Summary Report PDF).';
   } else {
     banner.className = 'mb-3 px-3.5 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-700 text-xs font-semibold flex flex-wrap items-center justify-between gap-2';
-    textEl.textContent = 'Tahap Upload terpenuhi. Silakan lanjutkan pengisian tahap Edit secara berurutan.';
+    textEl.textContent = 'Data Telah Lengkap Klik Lanjut';
   }
 
   if (actionBtn) {
@@ -4927,7 +4999,7 @@ function updateStepGuardUi(blockedMsg = null) {
       actionBtn.setAttribute('onclick', 'handleStepBannerAction()');
       actionBtn.className = 'px-2.5 py-1 text-[11px] font-bold bg-blue-700 hover:bg-blue-600 text-white rounded cursor-pointer';
     } else {
-      actionBtn.textContent = 'Lanjut Tahap Berikutnya';
+      actionBtn.textContent = 'Lanjut';
       actionBtn.setAttribute('onclick', 'handleStepBannerAction()');
       actionBtn.className = 'px-2.5 py-1 text-[11px] font-bold bg-amber-700 hover:bg-amber-600 text-white rounded cursor-pointer';
     }
@@ -4976,10 +5048,17 @@ function lanjutKeHalamanBerikutnya() {
   const curIdx = STEP_ORDER.indexOf('tab-preview');
   const nextTab = STEP_ORDER[Math.min(curIdx + 1, STEP_ORDER.length - 1)] || 'tab-rekap-pl';
   if (!isFileXmlAlreadySaved()) {
-    const mauSimpanXml = window.confirm('Apakah Anda ingin menyimpan file XML terlebih dahulu sebelum lanjut ke Rekap PL?');
-    if (mauSimpanXml && typeof saveXml === 'function') {
-      saveXml();
-    }
+    openSimpanXmlConfirmModal(
+      'Apakah Anda ingin menyimpan file XML terlebih dahulu sebelum lanjut ke Rekap PL?',
+      () => {
+        if (typeof saveXml === 'function') saveXml();
+        switchTab(nextTab);
+      },
+      () => {
+        switchTab(nextTab);
+      }
+    );
+    return;
   }
   switchTab(nextTab);
 }
@@ -5006,6 +5085,116 @@ function advanceNextStep() {
   switchTab(nextTab);
 }
 
+
+
+let _simpanXmlConfirmOnAccept = null;
+let _simpanXmlConfirmOnCancel = null;
+
+function openSimpanXmlConfirmModal(msg, onAccept, onCancel) {
+  const modal = document.getElementById('modal-simpan-xml-confirm');
+  const msgEl = document.getElementById('simpan-xml-confirm-message');
+  _simpanXmlConfirmOnAccept = typeof onAccept === 'function' ? onAccept : null;
+  _simpanXmlConfirmOnCancel = typeof onCancel === 'function' ? onCancel : null;
+  if (!modal || !msgEl) {
+    const ans = window.confirm(msg);
+    if (ans && _simpanXmlConfirmOnAccept) _simpanXmlConfirmOnAccept();
+    else if (!ans && _simpanXmlConfirmOnCancel) _simpanXmlConfirmOnCancel();
+    return;
+  }
+  msgEl.textContent = msg;
+  modal.classList.remove('hidden');
+}
+
+function acceptSimpanXmlConfirmModal() {
+  const modal = document.getElementById('modal-simpan-xml-confirm');
+  const cb = _simpanXmlConfirmOnAccept;
+  _simpanXmlConfirmOnAccept = null;
+  _simpanXmlConfirmOnCancel = null;
+  if (modal) modal.classList.add('hidden');
+  if (cb) cb();
+}
+
+function cancelSimpanXmlConfirmModal() {
+  const modal = document.getElementById('modal-simpan-xml-confirm');
+  const cb = _simpanXmlConfirmOnCancel;
+  _simpanXmlConfirmOnAccept = null;
+  _simpanXmlConfirmOnCancel = null;
+  if (modal) modal.classList.add('hidden');
+  if (cb) cb();
+}
+
+
+let _rekapDataAlertOnClose = null;
+
+function openRekapDataAlertModal(msg, onClose) {
+  const modal = document.getElementById('modal-rekap-data-alert');
+  const msgEl = document.getElementById('rekap-data-alert-message');
+  _rekapDataAlertOnClose = typeof onClose === 'function' ? onClose : null;
+  if (!modal || !msgEl) {
+    window.alert(msg);
+    if (_rekapDataAlertOnClose) {
+      const cb = _rekapDataAlertOnClose;
+      _rekapDataAlertOnClose = null;
+      cb();
+    }
+    return;
+  }
+  msgEl.textContent = msg;
+  modal.classList.remove('hidden');
+}
+
+function closeRekapDataAlertModal() {
+  const modal = document.getElementById('modal-rekap-data-alert');
+  const cb = _rekapDataAlertOnClose;
+  _rekapDataAlertOnClose = null;
+  if (modal) modal.classList.add('hidden');
+  if (cb) cb();
+}
+
+
+let _dataBerhasilDimuatOnClose = null;
+
+function openDataBerhasilDimuatModal(msg, onClose) {
+  const modal = document.getElementById('modal-data-berhasil-dimuat');
+  const msgEl = document.getElementById('data-berhasil-dimuat-message');
+  _dataBerhasilDimuatOnClose = typeof onClose === 'function' ? onClose : null;
+  if (!modal || !msgEl) {
+    window.alert(msg);
+    if (_dataBerhasilDimuatOnClose) {
+      const cb = _dataBerhasilDimuatOnClose;
+      _dataBerhasilDimuatOnClose = null;
+      cb();
+    }
+    return;
+  }
+  msgEl.textContent = msg;
+  modal.classList.remove('hidden');
+}
+
+function closeDataBerhasilDimuatModal() {
+  const modal = document.getElementById('modal-data-berhasil-dimuat');
+  const cb = _dataBerhasilDimuatOnClose;
+  _dataBerhasilDimuatOnClose = null;
+  if (modal) modal.classList.add('hidden');
+  if (cb) cb();
+}
+
+function showLengkapiDataPopup(msg) {
+  const modal = document.getElementById('modal-lengkapi-data');
+  const msgEl = document.getElementById('lengkapi-data-message');
+  if (!modal || !msgEl) {
+    alert(msg);
+    return;
+  }
+  msgEl.textContent = msg;
+  modal.classList.remove('hidden');
+}
+
+function closeLengkapiDataModal() {
+  const modal = document.getElementById('modal-lengkapi-data');
+  if (modal) modal.classList.add('hidden');
+}
+
 function switchTab(tabId) {
   setTimeout(syncSaveAsXmlVisibility, 0);
   if (tabId !== 'tab-master' && !canAccessTab(tabId)) {
@@ -5024,9 +5213,9 @@ function switchTab(tabId) {
         }
       }
     }
-    const msg = `Belum bisa ke "${STEP_LABELS[tabId] || tabId}". Lengkapi dulu (${STEP_LABELS[firstBlockingStep] || 'Upload'}): ${missingList.join(', ')}.`;
+    const msg = missingList.join(', ') + '.';
     updateStepGuardUi(msg);
-    alert(msg);
+    showLengkapiDataPopup(msg);
     return;
   }
 
@@ -5099,7 +5288,7 @@ function updateMissingFieldHighlights() {
         if (!hint) {
           hint = document.createElement('div');
           hint.className = 'missing-field-note text-[10px] font-semibold text-red-600 mt-0.5';
-          hint.textContent = id === 'nomorSuratAngka' ? 'Belum diisi (default 0000)' : 'Belum terisi';
+          hint.textContent = id === 'nomorSuratAngka' ? '' : 'Belum terisi';
           parent.appendChild(hint);
         }
       } else if (hint) {
@@ -6467,7 +6656,7 @@ async function submitRekapToGoogleFormDirect() {
 
   const { rowObj } = buildRekapPlData();
   if (!rowObj.namaPaket || rowObj.namaPaket === '-') {
-    alert('Nama Paket Pekerjaan masih kosong. Lengkapi data paket terlebih dahulu.');
+    openRekapDataAlertModal('Nama Paket Pekerjaan masih kosong. Lengkapi data paket terlebih dahulu.');
     return;
   }
 
@@ -6479,7 +6668,7 @@ async function submitRekapToGoogleFormDirect() {
     if (typeof updateGsheetStatusBadge === 'function') {
       updateGsheetStatusBadge(msgDup, false);
     }
-    alert(msgDup);
+    openRekapDataAlertModal(msgDup);
     return;
   }
 
@@ -6489,7 +6678,7 @@ async function submitRekapToGoogleFormDirect() {
 
   const { submitUrl, params, detectedEntries } = buildGoogleFormParamsAndUrls(rowObj);
   if (detectedEntries.length === 0) {
-    alert(
+    openRekapDataAlertModal(
       'Kode kolom (entry.XXXX) Google Form belum terpasang.\n\n' +
       'Caranya:\n' +
       '1. Buka Google Form mode edit -> klik titik tiga kanan atas -> pilih "Dapatkan link yang sudah terisi" (Get pre-filled link).\n' +
@@ -6501,6 +6690,8 @@ async function submitRekapToGoogleFormDirect() {
   }
 
   _rekapSubmitInFlight = true;
+  if (typeof state === 'object' && state) state._rekapSudahDikirim = true;
+  if (typeof updateStepGuardUi === 'function') updateStepGuardUi();
   setRekapSubmitButtonsBusy(true, 'Mengirim Form...');
   if (typeof updateGsheetStatusBadge === 'function') {
     updateGsheetStatusBadge('Mengirim data rekap ke Google Form...');
@@ -6515,6 +6706,8 @@ async function submitRekapToGoogleFormDirect() {
     });
 
     markRekapSubmissionAsSent(fingerprint, rowObj);
+    if (typeof state === 'object' && state) state._rekapSudahDikirim = true;
+    if (typeof updateStepGuardUi === 'function') updateStepGuardUi();
 
     const noSurat = (typeof getNomorSurat === 'function')
       ? getNomorSurat('bapp')
@@ -6536,13 +6729,13 @@ async function submitRekapToGoogleFormDirect() {
     if (typeof updateGsheetStatusBadge === 'function') {
       updateGsheetStatusBadge(msg, false);
     }
-    alert(msg);
+    openRekapDataAlertModal(msg);
   } catch (err) {
     const msg = 'Gagal mengirim ke Google Form: ' + (err && err.message ? err.message : String(err));
     if (typeof updateGsheetStatusBadge === 'function') {
       updateGsheetStatusBadge(msg, true);
     }
-    alert(msg);
+    openRekapDataAlertModal(msg);
   } finally {
     _rekapSubmitInFlight = false;
     setRekapSubmitButtonsBusy(false);
@@ -6553,7 +6746,7 @@ async function sendRekapPlToGoogleSheets() {
   const urlEl = document.getElementById('gsheetWebAppUrl');
   const webAppUrl = urlEl ? urlEl.value.trim() : '';
   if (!webAppUrl) {
-    alert('Masukkan terlebih dahulu URL Web App Google Apps Script (.../exec) pada kolom koneksi di atas.');
+    openRekapDataAlertModal('Masukkan terlebih dahulu URL Web App Google Apps Script (.../exec) pada kolom koneksi di atas.');
     if (urlEl) urlEl.focus();
     return;
   }
@@ -6561,7 +6754,7 @@ async function sendRekapPlToGoogleSheets() {
 
   const { rowObj } = buildRekapPlData();
   if (!rowObj.namaPaket || rowObj.namaPaket === '-') {
-    alert('Nama Paket Pekerjaan masih kosong. Lengkapi data paket terlebih dahulu.');
+    openRekapDataAlertModal('Nama Paket Pekerjaan masih kosong. Lengkapi data paket terlebih dahulu.');
     return;
   }
 
@@ -6591,7 +6784,7 @@ async function sendRekapPlToGoogleSheets() {
       });
       const msg = `Permintaan pengiriman dikirim ke sheet "${rowObj.pejabatPengadaan}" (${rowObj.namaPaket}). Periksa baris terbaru di Google Sheets untuk memastikan data masuk.`;
       updateGsheetStatusBadge(msg, false);
-      alert(msg);
+      openRekapDataAlertModal(msg);
       return;
     }
 
@@ -6606,7 +6799,7 @@ async function sendRekapPlToGoogleSheets() {
       const aksi = resJson.action === 'updated' ? 'diperbarui' : 'ditambahkan';
       const msg = `Berhasil ${aksi} ke sheet "${resJson.sheet || rowObj.pejabatPengadaan}" (Baris ${resJson.row}, No. ${resJson.no || ''}).`;
       updateGsheetStatusBadge(msg, false);
-      alert(msg);
+      openRekapDataAlertModal(msg);
     } else {
       throw new Error((resJson && resJson.message) || 'Respon tidak dikenal dari Apps Script');
     }
@@ -6618,7 +6811,7 @@ async function sendRekapPlToGoogleSheets() {
       : ' Periksa akses deployment Web App ("Siapa saja (Anyone)") dan koneksi internet.';
     const errMsg = 'Gagal mengirim ke Google Sheets: ' + baseDetail + '.' + hint;
     updateGsheetStatusBadge(errMsg, true);
-    alert(errMsg);
+    openRekapDataAlertModal(errMsg);
   } finally {
     if (btn) {
       btn.disabled = false;
