@@ -204,13 +204,6 @@
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="saveXml()" class="px-3 py-1.5 text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white rounded-md transition cursor-pointer">
-          Simpan XML
-        </button>
-        <label class="px-3 py-1.5 text-xs font-medium bg-amber-600 hover:bg-amber-500 text-white rounded-md transition cursor-pointer">
-          Upload XML
-          <input type="file" accept=".xml,.json" class="hidden" onchange="loadSavedDraft(event)">
-        </label>
         <a id="btn-panduan-penggunaan" href="https://drive.google.com/drive/folders/1ABdq0M5jRB9U-HWuJ4gyz8izfYomdHrg?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium bg-violet-600 hover:bg-violet-500 text-white rounded-md transition inline-flex items-center">
           Panduan Penggunaan
         </a>
@@ -253,7 +246,7 @@
         <span id="upload-seq-text">Urutan Upload wajib berurutan: Urutan 1 (Upload File HPS) harus diunggah terlebih dahulu sebelum lanjut ke Urutan 2.</span>
         <span id="upload-seq-progress" class="font-mono text-[11px] text-sky-700">0 / 5 Selesai</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 hidden">
         <label id="slot-hps" onclick="return checkUploadStepAllowed('hps', event)" class="upload-slot border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-lg p-3 cursor-pointer transition bg-slate-50 flex flex-col justify-between">
           <span class="text-[10px] font-bold uppercase text-blue-700">Urutan 1</span>
           <span class="text-xs font-semibold text-slate-700 mt-0.5">Upload File HPS (.xlsx / .csv)</span>
@@ -296,11 +289,17 @@
     <div id="step-guard-banner" class="mb-3 px-3.5 py-2 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 text-xs font-semibold flex flex-wrap items-center justify-between gap-2">
       <span id="step-guard-text">Alur berurutan aktif: lengkapi tahap Upload sebelum melanjutkan ke tahap Edit berikutnya.</span>
       <div id="guard-action-cluster" class="inline-flex items-center gap-1.5 shrink-0">
+        <button id="btn-rekap-kembali" type="button" onclick="kembaliDariRekapPl()" class="hidden px-2.5 py-1 text-[11px] font-bold bg-slate-600 hover:bg-slate-500 text-white rounded cursor-pointer">
+          Kembali
+        </button>
         <button id="btn-step-action" type="button" onclick="handleStepBannerAction()" class="px-2.5 py-1 text-[11px] font-bold bg-amber-700 hover:bg-amber-600 text-white rounded cursor-pointer">
         Lanjut Tahap Berikutnya
       </button>
         <button type="button" id="btn-guard-save-xml" onclick="saveXml()" class="hidden px-2.5 py-1 text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded cursor-pointer">
           Save as XML
+        </button>
+        <button id="btn-preview-next-page" type="button" onclick="lanjutKeHalamanBerikutnya()" class="hidden px-2.5 py-1 text-[11px] font-bold bg-yellow-400 hover:bg-yellow-300 text-slate-950 rounded cursor-pointer">
+          Lanjut Rekap
         </button>
       </div>
     </div>
@@ -316,6 +315,9 @@
       </button>
       <button onclick="switchTab('tab-preview')" id="btn-tab-preview" class="tab-btn px-4 py-2 text-xs font-semibold rounded-t-lg bg-slate-200 text-slate-700 hover:bg-slate-300 cursor-pointer">
         Pratinjau & Cetak 20 Sheet
+      </button>
+      <button onclick="switchTab('tab-rekap-pl')" id="btn-tab-rekap-pl" class="tab-btn px-4 py-2 text-xs font-semibold rounded-t-lg bg-slate-200 text-slate-700 hover:bg-slate-300 cursor-pointer">
+        Rekap PL
       </button>
     </div>
 
@@ -526,7 +528,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h3 class="text-sm font-bold text-slate-800">Koreksi Aritmatik & Negosiasi Penawaran Harga</h3>
-            <p class="text-xs text-slate-500">Negosiasi Otomatis Terkoreksi Ke 110% dari HPS</p>
+            <p class="text-xs text-slate-500">Jika ada Harga yang melebihi 110% maka Negosiasi akan Otomatis Terkoreksi ke 110% dari HPS</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" id="btn-download-total-selisih" onclick="downloadTotalSelisihXlsx()" class="hidden px-3 py-1.5 text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white rounded cursor-pointer">
@@ -724,10 +726,111 @@
       <div id="preview-stage" class="overflow-x-auto pb-8"></div>
     </div>
 
+    <!-- TAB 5 (PALING AKHIR): REKAP PL -->
+    <div id="tab-rekap-pl" class="tab-panel hidden space-y-4">
+      <div class="bg-white p-5 rounded-xl border border-slate-300 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">Rekap Pengadaan Langsung (Rekap PL)</h3>
+            
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openGoogleSheetDatabase()" id="btn-lihat-gsheet" class="px-3 py-1.5 text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white rounded cursor-pointer">
+              Lihat Rekap Data
+            </button>
+          </div>
+        </div>
+
+        <div id="rekap-pl-stage" class="space-y-4"></div>
+      </div>
+    </div>
+
   </main>
 
   <!-- PRINT ALL CONTAINER -->
   <div id="print-all-stage" class="hidden print-only-container"></div>
+
+  <!-- POPUP DATABASE GOOGLE SHEETS (GAYA SPREADSHEET) -->
+  <div id="modal-gsheet-db" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this) closeGoogleSheetDatabaseModal()">
+    <div class="bg-white rounded-xl border border-slate-300 shadow-2xl max-w-6xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Top Google Sheets Style Bar -->
+      <div class="bg-[#f8f9fa] border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-[#0f9d58] text-white font-bold text-xs">▦</span>
+          <div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-800">Data Base Penomoran Surat &amp; Rekap PL PBJ Kutim</div>
+            <div class="text-[10px] text-slate-500 flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-medium">👁 Hanya lihat (Pratinjau Database)</span>
+              <span id="gsheet-modal-source-info" class="truncate max-w-xs sm:max-w-md">Menampilkan data rekap &amp; riwayat lokal</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="refreshGoogleSheetDatabasePreview()" class="px-2.5 py-1 text-[11px] font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded cursor-pointer">
+            Muat Ulang
+          </button>
+          <button type="button" onclick="openExternalGoogleSheetTab()" class="px-3 py-1 text-[11px] font-semibold bg-[#0f9d58] hover:bg-[#0b8043] text-white rounded cursor-pointer">
+            Buka di Google Sheets ↗
+          </button>
+          <button type="button" onclick="closeGoogleSheetDatabaseModal()" class="text-slate-500 hover:text-slate-800 text-xs font-bold px-2 py-1 rounded cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- Formula / Filter Bar -->
+      <div class="bg-white border-b border-slate-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <span class="font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">A1</span>
+          <span class="font-mono text-slate-400">fx</span>
+          <input id="gsheet-filter-search" type="text" placeholder="Cari Nomor Surat, Nama PP/Pokja, Jenis Surat, atau Nama Paket Pekerjaan..." class="flex-1 border border-slate-200 rounded px-2.5 py-1 text-[11px] focus:outline-none focus:border-indigo-500" oninput="renderGoogleSheetDatabaseTable()">
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-slate-500">Sheet:</span>
+          <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-800 border border-purple-200 font-semibold">Form_Responses</span>
+        </div>
+      </div>
+
+      <!-- Spreadsheet Grid Area -->
+      <div class="overflow-auto flex-1 bg-white">
+        <table class="w-full border-collapse text-[11px] select-text">
+          <thead class="sticky top-0 z-10">
+            <!-- Column Letters Row (A, B, C, ...) -->
+            <tr class="bg-[#f8f9fa] text-slate-600 font-normal text-[10px]">
+              <th class="border border-slate-300 w-10 py-1 text-center bg-[#f1f3f4]"></th>
+              <th class="border border-slate-300 px-2 py-1 text-center font-mono">A</th>
+              <th class="border border-slate-300 px-2 py-1 text-center font-mono">B</th>
+              <th class="border border-slate-300 px-2 py-1 text-center font-mono">C</th>
+              <th class="border border-slate-300 px-2 py-1 text-center font-mono">D</th>
+              <th class="border border-slate-300 px-2 py-1 text-center font-mono">E</th>
+              <th class="border border-slate-300 px-2 py-1 text-center font-mono">F</th>
+              <th class="border border-slate-300 px-2 py-1 text-center font-mono">G</th>
+              <th class="border border-slate-300 px-2 py-1 text-center font-mono">H</th>
+            </tr>
+            <!-- Row 1 Purple/Yellow Header matching image -->
+            <tr class="text-white font-semibold">
+              <th class="border border-slate-300 bg-[#f8f9fa] text-slate-700 text-center font-normal">1</th>
+              <th class="border border-slate-300 bg-[#ffff00] text-slate-950 font-bold px-2.5 py-2 text-left whitespace-nowrap">NOMOR SURAT</th>
+              <th class="border border-slate-300 bg-[#5e3585] text-white px-2.5 py-2 text-left whitespace-nowrap">Timestamp</th>
+              <th class="border border-slate-300 bg-[#5e3585] text-white px-2.5 py-2 text-left whitespace-nowrap">Nama PP/Pokja</th>
+              <th class="border border-slate-300 bg-[#5e3585] text-white px-2.5 py-2 text-left whitespace-nowrap">Kode Klasifikasi Surat</th>
+              <th class="border border-slate-300 bg-[#5e3585] text-white px-2.5 py-2 text-left whitespace-nowrap">Kode komponen</th>
+              <th class="border border-slate-300 bg-[#5e3585] text-white px-2.5 py-2 text-left whitespace-nowrap">Jenis Surat</th>
+              <th class="border border-slate-300 bg-[#5e3585] text-white px-2.5 py-2 text-left">Nama Paket Pekerjaan</th>
+              <th class="border border-slate-300 bg-[#5e3585] text-white px-2.5 py-2 text-right whitespace-nowrap">Nilai Negosiasi (Rp)</th>
+            </tr>
+          </thead>
+          <tbody id="gsheet-db-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Bottom Sheet Tab Bar -->
+      <div class="bg-[#f1f3f4] border-t border-slate-300 px-3 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-1">
+          <span class="px-3 py-1 bg-white border border-slate-300 rounded-t font-semibold text-[#5e3585] shadow-2xs">Form_Responses ▾</span>
+        </div>
+        <span id="gsheet-db-row-count" class="text-slate-600 font-medium">0 baris data</span>
+      </div>
+    </div>
+  </div>
 
   <!-- POPUP DATABASE PP -->
   <div id="modal-database-pp" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4" onclick="if(event.target===this) closeDatabasePpModal()">
@@ -4376,6 +4479,7 @@ function loadSavedDraft(e) {
 }
 
 function resetAllInputsForFreshLoad() {
+  state._xmlSavedForCurrentData = false;
   state._kbliManual = false;
   state._sbuManual = false;
 
@@ -4553,6 +4657,10 @@ function saveXml() {
   const rawPekerjaan = String(state.pekerjaan || state.kegiatan || 'Draft').trim();
   const safePekerjaan = (rawPekerjaan.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '')) || 'Draft';
   const fileName = `${safePekerjaan}.xml`;
+  state._xmlSavedForCurrentData = true;
+  try {
+    localStorage.setItem('nontender_xml_saved_file_' + fileName, String(Date.now()));
+  } catch (err) {}
   const blob = new Blob([xmlContent], { type: 'application/xml;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -4621,12 +4729,13 @@ function exportExcel() {
   XLSX.writeFile(wb, `EVA_DRAINASE_${state.namaPerusahaan.replace(/[^a-zA-Z0-9]/g, '_')}.xlsx`);
 }
 
-const STEP_ORDER = ['tab-master', 'tab-aritmatik', 'tab-evaluasi', 'tab-preview'];
+const STEP_ORDER = ['tab-master', 'tab-aritmatik', 'tab-evaluasi', 'tab-preview', 'tab-rekap-pl'];
 const STEP_LABELS = {
   'tab-master': '1. Edit Sheet Master & Jadwal',
   'tab-aritmatik': '2. Edit Koreksi Aritmatik & Negoisasi',
   'tab-evaluasi': '3. Edit Checklist Adm, Kualifikasi, Teknis & SKP',
-  'tab-preview': '4. Pratinjau & Cetak 20 Sheet'
+  'tab-preview': '4. Pratinjau & Cetak 20 Sheet',
+  'tab-rekap-pl': '5. Rekap PL'
 };
 
 
@@ -4787,11 +4896,16 @@ function updateStepGuardUi(blockedMsg = null) {
   const textEl = document.getElementById('step-guard-text');
   const actionBtn = document.getElementById('btn-step-action');
   const onPreview = isOnPreviewStep();
+  const rekapEl = document.getElementById('tab-rekap-pl');
+  const onRekapPl = Boolean(rekapEl && !rekapEl.classList.contains('hidden'));
   if (!banner || !textEl) return;
 
   if (blockedMsg) {
     banner.className = 'mb-3 px-3.5 py-2 rounded-lg border border-red-300 bg-red-50 text-red-700 text-xs font-semibold flex flex-wrap items-center justify-between gap-2';
     textEl.textContent = blockedMsg;
+  } else if (onRekapPl) {
+    banner.className = 'mb-3 px-3.5 py-2 rounded-lg border border-purple-300 bg-purple-50 text-purple-900 text-xs font-semibold flex flex-wrap items-center justify-between gap-2';
+    textEl.textContent = 'Anda berada di tahapan Rekap PL. Klik tombol Kirim Rekap di kanan untuk mengirim data rekap.';
   } else if (onPreview) {
     banner.className = 'mb-3 px-3.5 py-2 rounded-lg border border-blue-300 bg-blue-50 text-blue-800 text-xs font-semibold flex flex-wrap items-center justify-between gap-2';
     textEl.textContent = 'Anda berada di tahap Pratinjau & Cetak 20 Sheet. Klik tombol di kanan untuk mengunduh semua dokumen PDF.';
@@ -4804,13 +4918,31 @@ function updateStepGuardUi(blockedMsg = null) {
   }
 
   if (actionBtn) {
-    if (onPreview) {
+    if (onRekapPl) {
+      actionBtn.textContent = 'Kirim Rekap';
+      actionBtn.setAttribute('onclick', 'submitRekapToGoogleFormDirect()');
+      actionBtn.className = 'px-2.5 py-1 text-[11px] font-bold bg-purple-700 hover:bg-purple-600 text-white rounded cursor-pointer';
+    } else if (onPreview) {
       actionBtn.textContent = 'Download Semua Dokumen PDF';
+      actionBtn.setAttribute('onclick', 'handleStepBannerAction()');
       actionBtn.className = 'px-2.5 py-1 text-[11px] font-bold bg-blue-700 hover:bg-blue-600 text-white rounded cursor-pointer';
     } else {
       actionBtn.textContent = 'Lanjut Tahap Berikutnya';
+      actionBtn.setAttribute('onclick', 'handleStepBannerAction()');
       actionBtn.className = 'px-2.5 py-1 text-[11px] font-bold bg-amber-700 hover:bg-amber-600 text-white rounded cursor-pointer';
     }
+  }
+
+  const kembaliBtn = document.getElementById('btn-rekap-kembali');
+  if (kembaliBtn) {
+    if (onRekapPl) kembaliBtn.classList.remove('hidden');
+    else kembaliBtn.classList.add('hidden');
+  }
+
+  const nextPageBtn = document.getElementById('btn-preview-next-page');
+  if (nextPageBtn) {
+    if (onPreview) nextPageBtn.classList.remove('hidden');
+    else nextPageBtn.classList.add('hidden');
   }
 
   STEP_ORDER.forEach(tId => {
@@ -4820,6 +4952,36 @@ function updateStepGuardUi(blockedMsg = null) {
     btn.classList.toggle('opacity-50', !unlocked);
     btn.title = unlocked ? STEP_LABELS[tId] : 'Lengkapi tahap sebelumnya terlebih dahulu';
   });
+}
+
+function kembaliDariRekapPl() {
+  const curIdx = STEP_ORDER.indexOf('tab-rekap-pl');
+  const prevTab = STEP_ORDER[Math.max(0, curIdx - 1)] || 'tab-preview';
+  switchTab(prevTab);
+}
+
+function isFileXmlAlreadySaved() {
+  if (state && state._xmlSavedForCurrentData) return true;
+  try {
+    const rawPekerjaan = String((state && (state.pekerjaan || state.kegiatan)) || '').trim();
+    const safePekerjaan = (rawPekerjaan.replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '')) || 'Draft';
+    const fileName = `${safePekerjaan}.xml`;
+    return Boolean(localStorage.getItem('nontender_xml_saved_file_' + fileName));
+  } catch (err) {
+    return false;
+  }
+}
+
+function lanjutKeHalamanBerikutnya() {
+  const curIdx = STEP_ORDER.indexOf('tab-preview');
+  const nextTab = STEP_ORDER[Math.min(curIdx + 1, STEP_ORDER.length - 1)] || 'tab-rekap-pl';
+  if (!isFileXmlAlreadySaved()) {
+    const mauSimpanXml = window.confirm('Apakah Anda ingin menyimpan file XML terlebih dahulu sebelum lanjut ke Rekap PL?');
+    if (mauSimpanXml && typeof saveXml === 'function') {
+      saveXml();
+    }
+  }
+  switchTab(nextTab);
 }
 
 function handleStepBannerAction() {
@@ -4879,6 +5041,7 @@ function switchTab(tabId) {
   activeBtn.classList.add('bg-white', 'text-blue-700', 'border', 'border-b-0', 'border-slate-300');
   updateStepGuardUi(null);
   if (tabId === 'tab-preview') renderPreview();
+  if (tabId === 'tab-rekap-pl') renderRekapPl();
 }
 
 
@@ -5245,12 +5408,17 @@ function syncAll() {
   if (!document.getElementById('tab-preview').classList.contains('hidden')) {
     renderPreview();
   }
+  const rekapPlEl = document.getElementById('tab-rekap-pl');
+  if (rekapPlEl && !rekapPlEl.classList.contains('hidden')) {
+    renderRekapPl();
+  }
   saveDraftToLocalStorage();
 }
 
 
 window.addEventListener('DOMContentLoaded', () => {
   restoreLocalStorageDraftOnLoad();
+  initRekapPlSettingsUi();
   populateFormInputs();
   syncAll();
   renderPreview();
@@ -5758,6 +5926,835 @@ document.addEventListener("DOMContentLoaded", function() {
   syncSaveAsXmlVisibility();
   window.addEventListener("resize", syncSaveAsXmlVisibility);
 });
+
+const REKAP_PL_SETTINGS_KEY = "nontender_rekap_pl_settings_v1";
+
+function loadRekapPlSettings() {
+  try {
+    const raw = localStorage.getItem(REKAP_PL_SETTINGS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+const DEFAULT_GFORM_VIEW_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeQkQ4ge7Lt3zT-jJqArB3hUXvoJyFc9jRDvG5WzvGS6pH1aA/viewform";
+const DEFAULT_GFORM_PREFILL_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeQkQ4ge7Lt3zT-jJqArB3hUXvoJyFc9jRDvG5WzvGS6pH1aA/viewform?usp=pp_url&entry.21181232=PP&entry.1311387340=PAKET&entry.1999930669=OPD&entry.735677640=PPK&entry.319389914=Pekerjaan+Konstruksi&entry.2034830798=0&entry.1190643477=0&entry.75437170=PENYEDIA&entry.976508866=ALAMAT&entry.1998734454=APBDP";
+const DEFAULT_GFORM_ENTRY_ORDER = "entry.21181232, entry.1311387340, entry.1999930669, entry.735677640, entry.319389914, entry.2034830798, entry.1190643477, entry.75437170, entry.976508866, entry.1998734454";
+
+function saveRekapPlSettings() {
+  const urlEl = document.getElementById('gsheetWebAppUrl');
+  const sheetUrlEl = document.getElementById('gsheetSpreadsheetUrl');
+  const katEl = document.getElementById('rekapKategoriAnggaran');
+  const jenisEl = document.getElementById('rekapJenisPengadaan');
+  const ketEl = document.getElementById('rekapKeterangan');
+  const gformUrlEl = document.getElementById('gformPrefillUrl');
+  const gformOrderEl = document.getElementById('gformEntryOrder');
+  const payload = {
+    webAppUrl: urlEl ? urlEl.value.trim() : '',
+    spreadsheetUrl: sheetUrlEl ? sheetUrlEl.value.trim() : '',
+    kategoriAnggaran: katEl ? katEl.value : 'Murni',
+    jenisPengadaan: jenisEl ? jenisEl.value : 'Pekerjaan Konstruksi',
+    keterangan: ketEl ? ketEl.value.trim() : '',
+    gformPrefillUrl: gformUrlEl ? gformUrlEl.value.trim() : DEFAULT_GFORM_VIEW_URL,
+    gformEntryOrder: gformOrderEl ? gformOrderEl.value.trim() : ''
+  };
+  try {
+    localStorage.setItem(REKAP_PL_SETTINGS_KEY, JSON.stringify(payload));
+  } catch (e) {}
+  updateGsheetStatusBadge();
+}
+
+const GSHEET_LOCAL_HISTORY_KEY = "nontender_gsheet_db_rows_v1";
+
+function loadGoogleSheetLocalHistory() {
+  try {
+    const raw = localStorage.getItem(GSHEET_LOCAL_HISTORY_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function appendGoogleSheetLocalHistory(entry) {
+  try {
+    const list = loadGoogleSheetLocalHistory();
+    const filtered = list.filter(x => !(x && x.nomorSurat === entry.nomorSurat && x.namaPaket === entry.namaPaket));
+    filtered.unshift(entry);
+    localStorage.setItem(GSHEET_LOCAL_HISTORY_KEY, JSON.stringify(filtered.slice(0, 100)));
+  } catch (e) {}
+}
+
+function formatGsheetTimestamp(dt = new Date()) {
+  const m = dt.getMonth() + 1;
+  const d = dt.getDate();
+  const y = dt.getFullYear();
+  const hh = String(dt.getHours()).padStart(2, '0');
+  const mm = String(dt.getMinutes()).padStart(2, '0');
+  const ss = String(dt.getSeconds()).padStart(2, '0');
+  return `${m}/${d}/${y} ${hh}:${mm}:${ss}`;
+}
+
+function buildGoogleSheetDatabaseRows() {
+  const { rowObj } = buildRekapPlData();
+  appendGoogleSheetLocalHistory({
+    nomorSurat: `T-000.3.2/${getNomorSuratAngka() || '0000'}/PBJ`,
+    timestamp: formatGsheetTimestamp(),
+    namaPp: rowObj.pejabatPengadaan || '-',
+    kodeKlasifikasi: 'T-000.3.2',
+    kodeKomponen: rowObj.opd || 'PBJ',
+    jenisSurat: rowObj.jenisPengadaan || 'Pekerjaan Konstruksi',
+    namaPaket: rowObj.namaPaket || '-',
+    nilaiNegosiasi: Number(rowObj.nilaiNegosiasi) || 0
+  });
+  const numSurat = getNomorSuratAngka();
+  const currentNomorSurat = `T-000.3.2/${numSurat || '0000'}/PBJ`;
+  const currentEntry = {
+    nomorSurat: currentNomorSurat,
+    timestamp: formatGsheetTimestamp(),
+    namaPp: rowObj.pejabatPengadaan || '-',
+    kodeKlasifikasi: 'T-000.3.2',
+    kodeKomponen: rowObj.opd || 'PBJ',
+    jenisSurat: rowObj.jenisPengadaan || 'Pekerjaan Konstruksi',
+    namaPaket: rowObj.namaPaket || '-',
+    nilaiNegosiasi: Number(rowObj.nilaiNegosiasi) || 0,
+    isCurrent: true
+  };
+
+  const history = loadGoogleSheetLocalHistory().map(x => ({ ...x, isCurrent: false }));
+  const merged = [currentEntry];
+  history.forEach(h => {
+    if (h.nomorSurat !== currentEntry.nomorSurat || h.namaPaket !== currentEntry.namaPaket) {
+      merged.push(h);
+    }
+  });
+  return merged;
+}
+
+function renderGoogleSheetDatabaseTable() {
+  const tbody = document.getElementById('gsheet-db-tbody');
+  const countEl = document.getElementById('gsheet-db-row-count');
+  const searchEl = document.getElementById('gsheet-filter-search');
+  if (!tbody) return;
+
+  const q = (searchEl && searchEl.value ? searchEl.value.trim().toLowerCase() : '');
+  const allRows = buildGoogleSheetDatabaseRows();
+  const filteredRows = q
+    ? allRows.filter(r =>
+        String(r.nomorSurat || '').toLowerCase().includes(q) ||
+        String(r.timestamp || '').toLowerCase().includes(q) ||
+        String(r.namaPp || '').toLowerCase().includes(q) ||
+        String(r.kodeKlasifikasi || '').toLowerCase().includes(q) ||
+        String(r.kodeKomponen || '').toLowerCase().includes(q) ||
+        String(r.jenisSurat || '').toLowerCase().includes(q) ||
+        String(r.namaPaket || '').toLowerCase().includes(q)
+      )
+    : allRows;
+
+  if (!filteredRows.length) {
+    tbody.innerHTML = `
+      <tr>
+        <td class="border border-slate-200 bg-[#f8f9fa] text-center text-slate-500 py-3">2</td>
+        <td colspan="8" class="border border-slate-200 text-center text-slate-500 py-4">Tidak ada data database yang cocok dengan pencarian.</td>
+      </tr>
+    `;
+    if (countEl) countEl.textContent = '0 baris data';
+    return;
+  }
+
+  tbody.innerHTML = filteredRows.map((r, idx) => {
+    const rowNum = idx + 2;
+    const zebra = r.isCurrent ? 'bg-indigo-50/60' : (idx % 2 === 1 ? 'bg-slate-50/40' : 'bg-white');
+    return `
+      <tr class="${zebra} hover:bg-amber-50/60">
+        <td class="border border-slate-200 bg-[#f8f9fa] text-center text-slate-600 font-mono text-[10px] py-1.5">${rowNum}</td>
+        <td class="border border-slate-200 px-2.5 py-1.5 font-mono whitespace-nowrap text-slate-900">${r.nomorSurat}</td>
+        <td class="border border-slate-200 px-2.5 py-1.5 whitespace-nowrap text-slate-700">${r.timestamp}</td>
+        <td class="border border-slate-200 px-2.5 py-1.5 whitespace-nowrap text-slate-800">${r.namaPp}</td>
+        <td class="border border-slate-200 px-2.5 py-1.5 font-mono whitespace-nowrap text-slate-700">${r.kodeKlasifikasi}</td>
+        <td class="border border-slate-200 px-2.5 py-1.5 whitespace-nowrap text-slate-700">${r.kodeKomponen}</td>
+        <td class="border border-slate-200 px-2.5 py-1.5 whitespace-nowrap text-slate-800">${r.jenisSurat}</td>
+        <td class="border border-slate-200 px-2.5 py-1.5 text-slate-900">${r.namaPaket}</td>
+        <td class="border border-slate-200 px-2.5 py-1.5 text-right font-mono whitespace-nowrap text-slate-900">${fmtRp(r.nilaiNegosiasi)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  if (countEl) {
+    countEl.textContent = `${filteredRows.length} baris data (Baris 2–${filteredRows.length + 1})`;
+  }
+}
+
+async function refreshGoogleSheetDatabasePreview() {
+  const infoEl = document.getElementById('gsheet-modal-source-info');
+  renderGoogleSheetDatabaseTable();
+  if (infoEl) {
+    infoEl.textContent = 'Menampilkan data paket aktif & riwayat sinkronisasi Google Sheets';
+  }
+  const urlEl = document.getElementById('gsheetWebAppUrl');
+  const webAppUrl = urlEl ? urlEl.value.trim() : '';
+  if (!webAppUrl) return;
+  try {
+    const getUrl = webAppUrl + (webAppUrl.includes('?') ? '&' : '?') + 'action=list';
+    const resp = await fetch(getUrl, { method: 'GET' });
+    const data = await resp.json();
+    if (data && Array.isArray(data.rows) && data.rows.length > 0) {
+      const mapped = data.rows.map(item => ({
+        nomorSurat: item.nomorSurat || item.noSurat || `T-000.3.2/${item.no || '000'}/PBJ`,
+        timestamp: item.timestamp || formatGsheetTimestamp(),
+        namaPp: item.namaPp || item.pejabatPengadaan || '-',
+        kodeKlasifikasi: item.kodeKlasifikasi || 'T-000.3.2',
+        kodeKomponen: item.kodeKomponen || item.opd || 'PBJ',
+        jenisSurat: item.jenisSurat || item.jenisPengadaan || 'Pekerjaan Konstruksi',
+        namaPaket: item.namaPaket || item.pekerjaan || '-',
+        nilaiNegosiasi: Number(item.nilaiNegosiasi || item.nego || 0),
+        isCurrent: false
+      }));
+      localStorage.setItem(GSHEET_LOCAL_HISTORY_KEY, JSON.stringify(mapped.slice(0, 100)));
+      renderGoogleSheetDatabaseTable();
+      if (infoEl) infoEl.textContent = `Sinkron langsung dari Google Sheets (${mapped.length} baris)`;
+    }
+  } catch (e) {
+    // Tetap tampilkan tampilan spreadsheet lokal jika GET diblokir CORS atau belum mendukung action=list
+  }
+}
+
+function openExternalGoogleSheetTab() {
+  const targetUrl = "https://docs.google.com/spreadsheets/d/1EpT_1Cy1_kirDH3Dx0kmZEW_vHaKzL-PLMveeGgyvWM";
+  window.open(targetUrl, "_blank", "noopener,noreferrer");
+}
+
+function openGoogleSheetDatabase() {
+  const targetUrl = "https://docs.google.com/spreadsheets/d/1EpT_1Cy1_kirDH3Dx0kmZEW_vHaKzL-PLMveeGgyvWM";
+  window.open(targetUrl, "_blank", "noopener,noreferrer");
+}
+
+function closeGoogleSheetDatabaseModal() {
+  const modal = document.getElementById('modal-gsheet-db');
+  if (modal) modal.classList.add('hidden');
+}
+
+function initRekapPlSettingsUi() {
+  const saved = loadRekapPlSettings();
+  const urlEl = document.getElementById('gsheetWebAppUrl');
+  const sheetUrlEl = document.getElementById('gsheetSpreadsheetUrl');
+  const katEl = document.getElementById('rekapKategoriAnggaran');
+  const jenisEl = document.getElementById('rekapJenisPengadaan');
+  const ketEl = document.getElementById('rekapKeterangan');
+
+  const DEFAULT_GSHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxzegwkRjZCJOzmi7J7uhiBQKTdtQaBcambh7WyaE8X_Bd18zSIluuYmvNgpYk5A83g/exec";
+  const DEFAULT_GSHEET_LIBRARY_URL = "https://script.google.com/macros/library/d/13gy3sf1Kr_XbXuGAI8keqqrsne8Kxcw0z5orN3h91-Yzw-zKthV9Uee7/2";
+  if (urlEl) {
+    urlEl.value = (saved && saved.webAppUrl) ? saved.webAppUrl : DEFAULT_GSHEET_WEBAPP_URL;
+    if (!saved || !saved.webAppUrl) {
+      saveRekapPlSettings();
+    }
+  }
+  if (sheetUrlEl) {
+    sheetUrlEl.value = "https://docs.google.com/spreadsheets/d/1EpT_1Cy1_kirDH3Dx0kmZEW_vHaKzL-PLMveeGgyvWM";
+  }
+  if (katEl) {
+    if (saved.kategoriAnggaran) {
+      katEl.value = saved.kategoriAnggaran;
+    } else {
+      katEl.value = getSumberDanaPilihan();
+    }
+  }
+  if (jenisEl && saved.jenisPengadaan) jenisEl.value = saved.jenisPengadaan;
+  if (ketEl && saved.keterangan !== undefined) ketEl.value = saved.keterangan;
+  const gformUrlEl = document.getElementById('gformPrefillUrl');
+  const gformOrderEl = document.getElementById('gformEntryOrder');
+  if (gformUrlEl) {
+    gformUrlEl.value = (saved && saved.gformPrefillUrl && saved.gformPrefillUrl !== DEFAULT_GFORM_VIEW_URL)
+      ? saved.gformPrefillUrl
+      : DEFAULT_GFORM_PREFILL_URL;
+  }
+  if (gformOrderEl) {
+    gformOrderEl.value = (saved && saved.gformEntryOrder)
+      ? saved.gformEntryOrder
+      : DEFAULT_GFORM_ENTRY_ORDER;
+  }
+  updateGsheetStatusBadge();
+}
+
+function updateGsheetStatusBadge(customMsg = null, isError = false) {
+  const statusEl = document.getElementById('gsheet-sync-status');
+  const urlEl = document.getElementById('gsheetWebAppUrl');
+  if (!statusEl) return;
+  if (customMsg) {
+    statusEl.textContent = customMsg;
+    statusEl.className = isError
+      ? 'text-[11px] font-bold text-rose-700'
+      : 'text-[11px] font-bold text-emerald-700';
+    return;
+  }
+  const hasUrl = Boolean(urlEl && urlEl.value.trim());
+  statusEl.textContent = hasUrl ? 'Siap kirim ke Google Sheets' : 'Isi URL Web App untuk mengaktifkan sinkronisasi';
+  statusEl.className = hasUrl
+    ? 'text-[11px] font-semibold text-indigo-700'
+    : 'text-[11px] font-semibold text-slate-600';
+}
+
+function formatOpdSingkat(skpdRaw) {
+  const s = String(skpdRaw || '').trim();
+  return s || '-';
+}
+
+function getSumberDanaPilihan() {
+  const sdEl = document.getElementById('sumberDana');
+  const raw = (sdEl && sdEl.value) ? String(sdEl.value).trim() : String(state.sumberDana || '').trim();
+  const up = raw.toUpperCase();
+  if (up === 'APBD' || up === 'APBDP') return up;
+  return up.includes('P') ? 'APBDP' : 'APBD';
+}
+
+function buildRekapPlData() {
+  readFormInputs();
+  const tot = computeTotals();
+  const katEl = document.getElementById('rekapKategoriAnggaran');
+  const jenisEl = document.getElementById('rekapJenisPengadaan');
+  const ketEl = document.getElementById('rekapKeterangan');
+
+  const sumberDanaInput = String(state.sumberDana || '').trim();
+  const defaultKat = getSumberDanaPilihan();
+  const kategoriAnggaran = (katEl && katEl.value) ? katEl.value : defaultKat;
+  const jenisPengadaan = (jenisEl && jenisEl.value) ? jenisEl.value : 'Pekerjaan Konstruksi';
+  const keterangan = sumberDanaInput || (ketEl ? ketEl.value.trim() : '') || getSumberDanaPilihan();
+
+  const rowObj = {
+    kategoriAnggaran,
+    sumberDana: sumberDanaInput || keterangan,
+    no: 1,
+    pejabatPengadaan: state.namaPp || '-',
+    namaPaket: state.pekerjaan || state.kegiatan || '-',
+    opd: formatOpdSingkat(state.skpd),
+    opdLengkap: state.skpd || '-',
+    ppk: state.namaPpk || '-',
+    jenisPengadaan,
+    pagu: Number(state.nilaiPagu) || 0,
+    hps: Number(state.nilaiHps) || 0,
+    nilaiPenawaran: Number(tot.totPen) || 0,
+    nilaiNegosiasi: Number(tot.totNego) || 0,
+    namaPenyedia: state.namaPerusahaan || '-',
+    alamatPenyedia: state.alamatPerusahaan || '-',
+    keterangan
+  };
+
+  return { tot, rowObj };
+}
+
+function renderRekapPl() {
+  const stage = document.getElementById('rekap-pl-stage');
+  if (!stage) return;
+  const { tot, rowObj } = buildRekapPlData();
+
+  stage.innerHTML = `
+    <div class="border border-slate-300 rounded-lg overflow-hidden text-xs">
+      <div class="bg-slate-800 text-white px-3 py-2 font-bold flex items-center justify-between">
+        <span>Preview Baris Spreadsheet — Sheet "${rowObj.pejabatPengadaan}" (${rowObj.kategoriAnggaran})</span>
+        <span class="font-normal text-[11px] text-slate-300">Nilai Negosiasi: Rp ${fmtRp(tot.totNego)}</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-[11px]">
+          <thead>
+            <tr class="bg-amber-100/80 text-slate-900 font-bold">
+              <th colspan="11" class="border border-slate-300 p-2 text-left">${rowObj.kategoriAnggaran}</th>
+            </tr>
+            <tr class="bg-slate-100 text-slate-800 font-bold text-center">
+              <th class="border border-slate-300 p-2 w-10">No.</th>
+              <th class="border border-slate-300 p-2 min-w-[140px]">Pejabat Pengadaan</th>
+              <th class="border border-slate-300 p-2 min-w-[230px]">NAMA PAKET</th>
+              <th class="border border-slate-300 p-2 min-w-[95px]">OPD</th>
+              <th class="border border-slate-300 p-2 min-w-[160px]">PPK</th>
+              <th class="border border-slate-300 p-2 min-w-[130px]">JENIS PENGADAAN</th>
+              <th class="border border-slate-300 p-2 min-w-[130px]">PAGU (Rp)</th>
+              <th class="border border-slate-300 p-2 min-w-[130px]">HPS (Rp)</th>
+              <th class="border border-slate-300 p-2 min-w-[160px]">NAMA PENYEDIA</th>
+              <th class="border border-slate-300 p-2 min-w-[220px]">ALAMAT PENYEDIA</th>
+              <th class="border border-slate-300 p-2 min-w-[110px]">KETERANGAN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hover:bg-slate-50">
+              <td class="border border-slate-300 p-2 text-center">${rowObj.no}</td>
+              <td class="border border-slate-300 p-2">${rowObj.pejabatPengadaan}</td>
+              <td class="border border-slate-300 p-2 font-medium">${rowObj.namaPaket}</td>
+              <td class="border border-slate-300 p-2 text-center">${rowObj.opd}</td>
+              <td class="border border-slate-300 p-2">${rowObj.ppk}</td>
+              <td class="border border-slate-300 p-2 text-center">${rowObj.jenisPengadaan}</td>
+              <td class="border border-slate-300 p-2 text-right font-mono">Rp. ${fmtRp(rowObj.pagu)}</td>
+              <td class="border border-slate-300 p-2 text-right font-mono">Rp. ${fmtRp(rowObj.hps)}</td>
+              <td class="border border-slate-300 p-2 font-semibold">${rowObj.namaPenyedia}</td>
+              <td class="border border-slate-300 p-2">${rowObj.alamatPenyedia}</td>
+              <td class="border border-slate-300 p-2">${rowObj.keterangan || '-'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function getGoogleFormOrderedValues(rowObj) {
+  return [
+    rowObj.pejabatPengadaan || '',
+    rowObj.namaPaket || '',
+    rowObj.opd || '',
+    rowObj.ppk || '',
+    rowObj.jenisPengadaan || '',
+    String(Math.round(Number(rowObj.pagu) || 0)),
+    String(Math.round(Number(rowObj.hps) || 0)),
+    rowObj.namaPenyedia || '',
+    rowObj.alamatPenyedia || '',
+    rowObj.keterangan || rowObj.sumberDana || ''
+  ];
+}
+
+function buildGoogleFormParamsAndUrls(rowObj) {
+  const gformUrlEl = document.getElementById('gformPrefillUrl');
+  const gformOrderEl = document.getElementById('gformEntryOrder');
+  const rawUrl = (gformUrlEl && gformUrlEl.value.trim()) ? gformUrlEl.value.trim() : DEFAULT_GFORM_PREFILL_URL;
+
+  let baseViewUrl = DEFAULT_GFORM_VIEW_URL;
+  let detectedEntries = [];
+  try {
+    const u = new URL(rawUrl);
+    baseViewUrl = `${u.origin}${u.pathname}`;
+    if (baseViewUrl.endsWith('/formResponse')) {
+      baseViewUrl = baseViewUrl.replace(/\/formResponse$/, '/viewform');
+    }
+    u.searchParams.forEach((v, k) => {
+      if (/^entry\.\d+$/.test(k) && !detectedEntries.includes(k)) {
+        detectedEntries.push(k);
+      }
+    });
+  } catch (e) {
+    baseViewUrl = DEFAULT_GFORM_VIEW_URL;
+  }
+
+  if (detectedEntries.length === 0 && gformOrderEl && gformOrderEl.value.trim()) {
+    detectedEntries = gformOrderEl.value
+      .split(',')
+      .map(s => s.trim())
+      .map(s => (/^\d+$/.test(s) ? `entry.${s}` : s))
+      .filter(s => /^entry\.\d+$/.test(s));
+  }
+
+  const orderedValues = getGoogleFormOrderedValues(rowObj);
+  const params = new URLSearchParams();
+  detectedEntries.forEach((entryKey, idx) => {
+    params.set(entryKey, idx < orderedValues.length ? orderedValues[idx] : '');
+  });
+
+  const prefillParams = new URLSearchParams({ usp: 'pp_url' });
+  params.forEach((v, k) => prefillParams.set(k, v));
+
+  const submitUrl = baseViewUrl.replace(/\/viewform$/, '/formResponse');
+  const viewPrefillUrl = detectedEntries.length > 0
+    ? `${baseViewUrl}?${prefillParams.toString()}`
+    : baseViewUrl;
+
+  return { baseViewUrl, submitUrl, viewPrefillUrl, params, detectedEntries };
+}
+
+function openPrefilledGoogleForm() {
+  const { rowObj } = buildRekapPlData();
+  if (!rowObj.namaPaket || rowObj.namaPaket === '-') {
+    alert('Nama Paket Pekerjaan masih kosong. Lengkapi data paket terlebih dahulu.');
+    return;
+  }
+  saveRekapPlSettings();
+  const { viewPrefillUrl, detectedEntries } = buildGoogleFormParamsAndUrls(rowObj);
+  if (detectedEntries.length === 0) {
+    updateGsheetStatusBadge('Membuka Google Form (tempel Pre-filled Link berisi entry.XXXX agar otomatis terisi).', false);
+  } else {
+    updateGsheetStatusBadge(`Membuka Google Form dengan ${detectedEntries.length} kolom terisi otomatis.`, false);
+  }
+  window.open(viewPrefillUrl, '_blank', 'noopener,noreferrer');
+}
+
+const REKAP_SENT_SUBMISSIONS_KEY = "nontender_rekap_sent_submissions_v1";
+let _rekapSubmitInFlight = false;
+
+function buildRekapSubmissionFingerprint(rowObj) {
+  const noSurat = (typeof getNomorSurat === 'function')
+    ? getNomorSurat('bapp')
+    : `T-000.3.2/${(typeof getNomorSuratAngka === 'function' ? getNomorSuratAngka() : (state.nomorSuratAngka || '0000'))}/PBJ`;
+  const parts = [
+    String(noSurat || '').trim(),
+    String(rowObj.kategoriAnggaran || '').trim(),
+    String(rowObj.pejabatPengadaan || '').trim(),
+    String(rowObj.namaPaket || '').trim(),
+    String(rowObj.opd || '').trim(),
+    String(rowObj.ppk || '').trim(),
+    String(rowObj.jenisPengadaan || '').trim(),
+    Number(rowObj.pagu || 0).toFixed(2),
+    Number(rowObj.hps || 0).toFixed(2),
+    Number(rowObj.nilaiNegosiasi || 0).toFixed(2),
+    String(rowObj.namaPenyedia || '').trim(),
+    String(rowObj.alamatPenyedia || '').trim(),
+    String(rowObj.keterangan || '').trim()
+  ];
+  return parts.join('||').toLowerCase();
+}
+
+function loadSentRekapSubmissions() {
+  try {
+    const raw = localStorage.getItem(REKAP_SENT_SUBMISSIONS_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return (parsed && typeof parsed === 'object') ? parsed : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveSentRekapSubmissions(mapObj) {
+  try {
+    localStorage.setItem(REKAP_SENT_SUBMISSIONS_KEY, JSON.stringify(mapObj));
+  } catch (e) {}
+}
+
+function markRekapSubmissionAsSent(fingerprint, meta = {}) {
+  if (!fingerprint) return;
+  const mapObj = loadSentRekapSubmissions();
+  mapObj[fingerprint] = {
+    sentAt: new Date().toISOString(),
+    namaPaket: meta.namaPaket || '',
+    kategoriAnggaran: meta.kategoriAnggaran || '',
+    nilaiNegosiasi: Number(meta.nilaiNegosiasi || 0)
+  };
+  saveSentRekapSubmissions(mapObj);
+}
+
+function hasRekapSubmissionBeenSent(fingerprint) {
+  if (!fingerprint) return false;
+  const mapObj = loadSentRekapSubmissions();
+  return Boolean(Object.prototype.hasOwnProperty.call(mapObj, fingerprint));
+}
+
+function setRekapSubmitButtonsBusy(busy, labelText = 'Mengirim Form...') {
+  const btnGform = document.getElementById('btn-kirim-gform');
+  const btnBanner = document.getElementById('btn-step-action');
+  const rekapEl = document.getElementById('tab-rekap-pl');
+  const onRekapPl = Boolean(rekapEl && !rekapEl.classList.contains('hidden'));
+
+  if (btnGform) {
+    btnGform.disabled = Boolean(busy);
+    if (busy) {
+      btnGform.dataset.origText = btnGform.dataset.origText || btnGform.textContent.trim();
+      btnGform.textContent = labelText;
+    } else if (btnGform.dataset.origText) {
+      btnGform.textContent = btnGform.dataset.origText;
+    }
+  }
+
+  if (btnBanner && onRekapPl) {
+    btnBanner.disabled = Boolean(busy);
+    if (busy) {
+      btnBanner.dataset.origText = btnBanner.dataset.origText || 'Kirim Rekap';
+      btnBanner.textContent = labelText;
+    } else {
+      btnBanner.textContent = 'Kirim Rekap';
+    }
+  }
+}
+
+async function submitRekapToGoogleFormDirect() {
+  if (_rekapSubmitInFlight) {
+    return;
+  }
+
+  const { rowObj } = buildRekapPlData();
+  if (!rowObj.namaPaket || rowObj.namaPaket === '-') {
+    alert('Nama Paket Pekerjaan masih kosong. Lengkapi data paket terlebih dahulu.');
+    return;
+  }
+
+  const fingerprint = buildRekapSubmissionFingerprint(rowObj);
+  if (hasRekapSubmissionBeenSent(fingerprint)) {
+    const info = loadSentRekapSubmissions()[fingerprint] || {};
+    const sentTimeStr = info.sentAt ? new Date(info.sentAt).toLocaleString('id-ID') : 'sebelumnya';
+    const msgDup = `Data rekap untuk paket "${rowObj.namaPaket}" (${rowObj.kategoriAnggaran}) sudah pernah dikirim (${sentTimeStr}). Pengiriman ulang diblokir agar data tidak terduplikat.`;
+    if (typeof updateGsheetStatusBadge === 'function') {
+      updateGsheetStatusBadge(msgDup, false);
+    }
+    alert(msgDup);
+    return;
+  }
+
+  if (typeof saveRekapPlSettings === 'function') {
+    saveRekapPlSettings();
+  }
+
+  const { submitUrl, params, detectedEntries } = buildGoogleFormParamsAndUrls(rowObj);
+  if (detectedEntries.length === 0) {
+    alert(
+      'Kode kolom (entry.XXXX) Google Form belum terpasang.\n\n' +
+      'Caranya:\n' +
+      '1. Buka Google Form mode edit -> klik titik tiga kanan atas -> pilih "Dapatkan link yang sudah terisi" (Get pre-filled link).\n' +
+      '2. Isi contoh data di tiap kolom, klik "Dapatkan link", lalu tempel link tersebut ke kolom "Link Google Form" di atas.'
+    );
+    const el = document.getElementById('gformPrefillUrl');
+    if (el) el.focus();
+    return;
+  }
+
+  _rekapSubmitInFlight = true;
+  setRekapSubmitButtonsBusy(true, 'Mengirim Form...');
+  if (typeof updateGsheetStatusBadge === 'function') {
+    updateGsheetStatusBadge('Mengirim data rekap ke Google Form...');
+  }
+
+  try {
+    await fetch(submitUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: params.toString()
+    });
+
+    markRekapSubmissionAsSent(fingerprint, rowObj);
+
+    const noSurat = (typeof getNomorSurat === 'function')
+      ? getNomorSurat('bapp')
+      : `T-000.3.2/${state.nomorSuratAngka || '0000'}/PBJ`;
+    if (typeof appendGoogleSheetLocalHistory === 'function' && typeof formatGsheetTimestamp === 'function') {
+      appendGoogleSheetLocalHistory({
+        nomorSurat: noSurat,
+        timestamp: formatGsheetTimestamp(new Date()),
+        namaPp: rowObj.pejabatPengadaan,
+        kodeKlasifikasi: 'T-000.3.2',
+        kodeKomponen: rowObj.opd,
+        jenisSurat: rowObj.jenisPengadaan,
+        namaPaket: rowObj.namaPaket,
+        nilaiNegosiasi: rowObj.nilaiNegosiasi
+      });
+    }
+
+    const msg = `Data "${rowObj.namaPaket}" berhasil dikirim ke Google Form (${detectedEntries.length} field). Pengiriman identik berikutnya otomatis dicegah agar tidak terduplikat.`;
+    if (typeof updateGsheetStatusBadge === 'function') {
+      updateGsheetStatusBadge(msg, false);
+    }
+    alert(msg);
+  } catch (err) {
+    const msg = 'Gagal mengirim ke Google Form: ' + (err && err.message ? err.message : String(err));
+    if (typeof updateGsheetStatusBadge === 'function') {
+      updateGsheetStatusBadge(msg, true);
+    }
+    alert(msg);
+  } finally {
+    _rekapSubmitInFlight = false;
+    setRekapSubmitButtonsBusy(false);
+  }
+}
+
+async function sendRekapPlToGoogleSheets() {
+  const urlEl = document.getElementById('gsheetWebAppUrl');
+  const webAppUrl = urlEl ? urlEl.value.trim() : '';
+  if (!webAppUrl) {
+    alert('Masukkan terlebih dahulu URL Web App Google Apps Script (.../exec) pada kolom koneksi di atas.');
+    if (urlEl) urlEl.focus();
+    return;
+  }
+  saveRekapPlSettings();
+
+  const { rowObj } = buildRekapPlData();
+  if (!rowObj.namaPaket || rowObj.namaPaket === '-') {
+    alert('Nama Paket Pekerjaan masih kosong. Lengkapi data paket terlebih dahulu.');
+    return;
+  }
+
+  const btn = document.getElementById('btn-kirim-gsheet');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Mengirim...';
+  }
+  updateGsheetStatusBadge('Sedang mengirim data ke Google Sheets...');
+
+  try {
+    let resJson = null;
+    try {
+      const resp = await fetch(webAppUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(rowObj)
+      });
+      resJson = await resp.json();
+    } catch (corsOrJsonErr) {
+      // Fallback no-cors bila browser memblokir baca respon redirect Apps Script saat file dibuka lokal (file://)
+      await fetch(webAppUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(rowObj)
+      });
+      const msg = `Permintaan pengiriman dikirim ke sheet "${rowObj.pejabatPengadaan}" (${rowObj.namaPaket}). Periksa baris terbaru di Google Sheets untuk memastikan data masuk.`;
+      updateGsheetStatusBadge(msg, false);
+      alert(msg);
+      return;
+    }
+
+    if (resJson && resJson.status === 'ok') {
+      if (resJson.spreadsheetUrl) {
+        const sheetUrlEl = document.getElementById('gsheetSpreadsheetUrl');
+        if (sheetUrlEl && !sheetUrlEl.value.trim()) {
+          sheetUrlEl.value = resJson.spreadsheetUrl;
+          saveRekapPlSettings();
+        }
+      }
+      const aksi = resJson.action === 'updated' ? 'diperbarui' : 'ditambahkan';
+      const msg = `Berhasil ${aksi} ke sheet "${resJson.sheet || rowObj.pejabatPengadaan}" (Baris ${resJson.row}, No. ${resJson.no || ''}).`;
+      updateGsheetStatusBadge(msg, false);
+      alert(msg);
+    } else {
+      throw new Error((resJson && resJson.message) || 'Respon tidak dikenal dari Apps Script');
+    }
+  } catch (err) {
+    const baseDetail = (err && err.message) ? err.message : String(err);
+    const isLocalFile = (typeof window !== 'undefined' && window.location && window.location.protocol === 'file:');
+    const hint = isLocalFile
+      ? ' Pastikan akses Web App diatur ke "Siapa saja (Anyone)", koneksi internet aktif, dan tidak diblokir ekstensi ad-blocker/shield browser.'
+      : ' Periksa akses deployment Web App ("Siapa saja (Anyone)") dan koneksi internet.';
+    const errMsg = 'Gagal mengirim ke Google Sheets: ' + baseDetail + '.' + hint;
+    updateGsheetStatusBadge(errMsg, true);
+    alert(errMsg);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Kirim ke Google Sheets';
+    }
+  }
+}
+
+function exportRekapPlExcel() {
+  if (typeof XLSX === 'undefined') {
+    alert("Library Excel belum dimuat. Silakan periksa koneksi internet.");
+    return;
+  }
+  const { rowObj } = buildRekapPlData();
+  const wb = XLSX.utils.book_new();
+
+  const aoa = [
+    [rowObj.kategoriAnggaran],
+    [
+      "No.",
+      "Pejabat Pengadaan ",
+      "NAMA PAKET",
+      "OPD",
+      "PPK",
+      "JENIS PENGADAAN",
+      "PAGU (Rp)",
+      "HPS (Rp)",
+      "NAMA PENYEDIA",
+      "ALAMAT PENYEDIA",
+      "KETERANGAN"
+    ],
+    [
+      rowObj.no,
+      rowObj.pejabatPengadaan,
+      rowObj.namaPaket,
+      rowObj.opd,
+      rowObj.ppk,
+      rowObj.jenisPengadaan,
+      rowObj.pagu,
+      rowObj.hps,
+      rowObj.namaPenyedia,
+      rowObj.alamatPenyedia,
+      rowObj.keterangan
+    ]
+  ];
+
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['G3'].z = '"Rp"#,##0.00;[Red]"Rp"#,##0.00';
+  ws['H3'].z = '"Rp"#,##0.00;[Red]"Rp"#,##0.00';
+  ws['!cols'] = [
+    { wch: 6 },
+    { wch: 22 },
+    { wch: 48 },
+    { wch: 14 },
+    { wch: 28 },
+    { wch: 22 },
+    { wch: 20 },
+    { wch: 20 },
+    { wch: 28 },
+    { wch: 45 },
+    { wch: 18 }
+  ];
+
+  const rawSheetName = String(rowObj.pejabatPengadaan || "Rekap_PL").split(',')[0].trim() || "Rekap_PL";
+  const safeSheetName = rawSheetName.replace(/[\/?*[\]:]/g, '').slice(0, 31);
+  XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
+
+  const safeFile = String(rowObj.namaPaket || "Paket").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Paket";
+  XLSX.writeFile(wb, `Rekap_PL_${safeFile}.xlsx`);
+}
+
+function printRekapPlPdf() {
+  const { rowObj } = buildRekapPlData();
+  const printStage = document.getElementById('print-all-stage');
+  if (!printStage) return;
+
+  printStage.innerHTML = `
+    <div class="print-page-wrap print-page-landscape">
+      <div class="paper-a4 landscape">
+        <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:10px;">
+          REKAPITULASI PENGADAAN LANGSUNG (${rowObj.kategoriAnggaran.toUpperCase()})
+        </div>
+        <table class="doc-table" style="font-size:8pt;">
+          <thead>
+            <tr><th colspan="11" style="text-align:left; background:#fef3c7;">${rowObj.kategoriAnggaran}</th></tr>
+            <tr>
+              <th style="width:28px;">No.</th>
+              <th>Pejabat Pengadaan</th>
+              <th>NAMA PAKET</th>
+              <th>OPD</th>
+              <th>PPK</th>
+              <th>JENIS PENGADAAN</th>
+              <th>PAGU (Rp)</th>
+              <th>HPS (Rp)</th>
+              <th>NAMA PENYEDIA</th>
+              <th>ALAMAT PENYEDIA</th>
+              <th>KETERANGAN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;">${rowObj.no}</td>
+              <td>${rowObj.pejabatPengadaan}</td>
+              <td>${rowObj.namaPaket}</td>
+              <td style="text-align:center;">${rowObj.opd}</td>
+              <td>${rowObj.ppk}</td>
+              <td style="text-align:center;">${rowObj.jenisPengadaan}</td>
+              <td style="text-align:right;">Rp. ${fmtRp(rowObj.pagu)}</td>
+              <td style="text-align:right;">Rp. ${fmtRp(rowObj.hps)}</td>
+              <td>${rowObj.namaPenyedia}</td>
+              <td>${rowObj.alamatPenyedia}</td>
+              <td>${rowObj.keterangan}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  const prevTitle = document.title;
+  const safeTitle = ("Rekap PL - " + rowObj.namaPaket).replace(/[\/:*?"<>|]+/g, "-").trim();
+  document.title = safeTitle || prevTitle;
+  const restore = () => {
+    document.title = prevTitle;
+    window.removeEventListener("afterprint", restore);
+  };
+  window.addEventListener("afterprint", restore);
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => {
+      if (document.title !== prevTitle) document.title = prevTitle;
+      renderPreview();
+    }, 1500);
+  }, 60);
+}
+
 </script>
 </body>
 </html>
