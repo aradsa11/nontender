@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistem Evaluasi Pengadaan Non-Tender Konstruksi (Persis Format EVA DRAINASE)</title>
+<title>Sistem Evaluasi Pengadaan Non-Tender Konstruksi</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -14,13 +14,13 @@
   .paper-a4 {
     width: 210mm;
     min-height: 297mm;
-    padding: 14mm 16mm;
+    padding: 15mm 18mm;
     margin: 0 auto 24px auto;
     background: white;
     box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    font-family: 'Times New Roman', Times, serif;
-    font-size: 10.5pt;
-    line-height: 1.3;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.35;
     color: #000;
     position: relative;
     box-sizing: border-box;
@@ -28,8 +28,8 @@
   .paper-a4.landscape {
     width: 297mm;
     min-height: 210mm;
-    padding: 10mm 12mm;
-    font-size: 8.5pt;
+    padding: 12mm 15mm;
+    font-size: 9pt;
   }
   .kop-surat {
     display: grid;
@@ -71,6 +71,24 @@
   .kop-surat .alamat { font-size: 9.5pt; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px; }
 
   .doc-table { width: 100%; border-collapse: collapse; margin-top: 6px; margin-bottom: 8px; }
+
+  .paper-a4 table { max-width: 100%; box-sizing: border-box; }
+  .paper-a4 .doc-table { width: 100% !important; max-width: 100% !important; table-layout: auto; }
+  .paper-a4 .doc-table th, .paper-a4 .doc-table td { padding: 3px 6px; word-wrap: break-word; overflow-wrap: anywhere; }
+
+  .paper-a4 .adm-eval-table th { font-weight: normal !important; padding: 3px 2px !important; }
+  .paper-a4 .adm-eval-table td { padding: 4px 3px !important; }
+
+  .paper-a4 .kual-eval-table th { font-weight: normal !important; padding: 3px 2px !important; }
+  .paper-a4 .kual-eval-table td { padding: 4px 3px !important; }
+
+  .paper-a4 .arit-eval-table th, .paper-a4 .arit-eval-table td { padding: 2px 3px !important; }
+  .paper-a4 .kt-nego-sheet table, .kt-nego-sheet table { width: 100% !important; max-width: 100% !important; border-collapse: collapse !important; }
+  .paper-a4 .kt-nego-sheet th, .paper-a4 .kt-nego-sheet td, .kt-nego-sheet th, .kt-nego-sheet td { padding: 2.5px 4px !important; word-wrap: break-word !important; overflow-wrap: break-word !important; }
+
+
+
+
   .doc-table th, .doc-table td { border: 1px solid #000; padding: 3px 5px; vertical-align: middle; }
   .doc-table th { background-color: #f3f4f6; font-weight: bold; text-align: center; }
   .no-border-table { width: 100%; border-collapse: collapse; }
@@ -84,7 +102,7 @@
     flex-direction: column;
     justify-content: space-between;
     box-sizing: border-box;
-    font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
   }
   .cover-frame .kop-surat {
     margin-bottom: 18px;
@@ -93,11 +111,11 @@
 
   @page {
     size: A4 portrait;
-    margin: 0mm;
+    margin: 0;
   }
   @page print-landscape {
     size: A4 landscape;
-    margin: 0mm;
+    margin: 0;
   }
   .print-page-portrait {
     page: auto;
@@ -106,6 +124,189 @@
     page: print-landscape;
   }
   @media print {
+
+    .paper-a4.no-kop-sheet {
+      padding-top: 18mm !important;
+    .paper-a4, .paper-a4 *, .cover-frame, .cover-frame *, .print-only-container, .print-only-container * {
+      font-family: Arial, Helvetica, sans-serif !important;
+
+    .paper-a4.landscape.arit-print-sheet {
+      width: 297mm !important;
+      max-width: 297mm !important;
+      padding: 5mm 7mm !important;
+      font-size: 7pt !important;
+      line-height: 1.12 !important;
+      box-sizing: border-box !important;
+
+    .paper-a4.bahp-print-sheet,
+    .paper-a4.bahp-split-page {
+      width: 210mm !important;
+      max-width: 210mm !important;
+      min-height: auto !important;
+      height: auto !important;
+      padding: 16mm 14mm 14mm 14mm !important;
+      margin: 0 auto !important;
+      font-size: 9.8pt !important;
+      line-height: 1.28 !important;
+      overflow: visible !important;
+      page-break-inside: auto !important;
+      break-inside: auto !important;
+      box-sizing: border-box !important;
+    }
+    .bahp-page-break {
+      page-break-before: always !important;
+      break-before: page !important;
+      height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: block !important;
+    }
+    .bahp-page-2-start {
+      padding-top: 4mm !important;
+      margin-top: 0 !important;
+    }
+    .paper-a4.bahp-print-sheet .kop-surat,
+    .paper-a4.bahp-split-page .kop-surat {
+      margin-bottom: 8px !important;
+      padding-bottom: 4px !important;
+    }
+    .paper-a4.bahp-print-sheet table,
+    .paper-a4.bahp-split-page table,
+    .paper-a4.bahp-print-sheet tr,
+    .paper-a4.bahp-split-page tr {
+      page-break-inside: auto !important;
+      break-inside: auto !important;
+    }
+    .paper-a4.bahp-print-sheet .no-border-table:last-child,
+    .paper-a4.bahp-split-page .no-border-table:last-child {
+      margin-top: 10px !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+
+    }
+    .paper-a4.landscape.arit-print-sheet .no-border-table {
+      margin-bottom: 3px !important;
+      font-size: 7.2pt !important;
+      line-height: 1.12 !important;
+    }
+    .paper-a4.landscape.arit-print-sheet .doc-table.arit-eval-table {
+      width: 100% !important;
+      max-width: 100% !important;
+      table-layout: fixed !important;
+      border-collapse: collapse !important;
+      margin-top: 3px !important;
+      margin-bottom: 4px !important;
+    }
+    .paper-a4.landscape.arit-print-sheet .arit-eval-table th,
+    .paper-a4.landscape.arit-eval-table td {
+      padding: 1.2px 2px !important;
+      font-size: 5.8pt !important;
+      line-height: 1.08 !important;
+      white-space: normal !important;
+      word-break: break-word !important;
+      overflow-wrap: anywhere !important;
+      box-sizing: border-box !important;
+    }
+        .paper-a4.landscape.arit-print-sheet .arit-eval-table .col-vol,
+    .paper-a4.landscape.arit-print-sheet .arit-eval-table .col-sat {
+      text-align: center !important;
+      vertical-align: middle !important;
+      white-space: nowrap !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
+      padding-left: 1px !important;
+      padding-right: 1px !important;
+      letter-spacing: -0.2px !important;
+    }
+    .paper-a4.landscape.arit-print-sheet .arit-eval-table td:not(.col-vol):not(.col-sat),
+    .paper-a4.landscape.arit-print-sheet .arit-eval-table th {
+      white-space: normal !important;
+      word-break: normal !important;
+      overflow-wrap: break-word !important;
+    }
+
+    }
+    .paper-a4 {
+      font-size: 10pt !important;
+    }
+    
+    }
+    .paper-a4.landscape.no-kop-sheet {
+      padding-top: 15mm !important;
+    }
+    .paper-a4.landscape.no-kop-sheet.arit-print-sheet {
+      padding-top: 12mm !important;
+    }
+
+
+        .paper-a4.landscape.arit-print-sheet .arit-eval-table .col-vol,
+    .paper-a4.landscape.arit-print-sheet .arit-eval-table .col-sat {
+      text-align: center !important;
+      vertical-align: middle !important;
+      white-space: nowrap !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
+      padding-left: 1px !important;
+      padding-right: 1px !important;
+      letter-spacing: -0.2px !important;
+    }
+    .paper-a4.landscape.arit-print-sheet .arit-eval-table td:not(.col-vol):not(.col-sat),
+    .paper-a4.landscape.arit-print-sheet .arit-eval-table th {
+      white-space: normal !important;
+      word-break: normal !important;
+      overflow-wrap: break-word !important;
+    }
+
+
+    .paper-a4.landscape.arit-print-sheet {
+      padding: 5mm 7mm !important;
+      font-size: 7.2pt !important;
+      line-height: 1.1 !important;
+    }
+    .paper-a4.landscape.arit-print-sheet .no-border-table {
+      margin-bottom: 3px !important;
+      font-size: 7.2pt !important;
+      line-height: 1.1 !important;
+    }
+    .paper-a4.landscape.arit-print-sheet .doc-table {
+      margin-top: 3px !important;
+      margin-bottom: 4px !important;
+    }
+    .paper-a4.landscape.arit-print-sheet .arit-eval-table th,
+    .paper-a4.landscape.arit-print-sheet .arit-eval-table td {
+      padding: 1.2px 3px !important;
+      font-size: 6.4pt !important;
+      line-height: 1.06 !important;
+    }
+
+
+    .paper-a4.baep-single-page {
+      padding: 8mm 10mm !important;
+      font-size: 10pt !important;
+      line-height: 1.35 !important;
+    }
+    .paper-a4.baep-single-page .kop-surat {
+      margin-bottom: 14px !important;
+      padding-bottom: 6px !important;
+    }
+    .paper-a4.baep-single-page .doc-table th,
+    .paper-a4.baep-single-page .doc-table td {
+      padding: 3px 5px !important;
+    }
+    .paper-a4.bahp-split-page {
+      page-break-inside: auto !important;
+      break-inside: auto !important;
+    }
+
+    @page { margin: 0 !important; }
+    .paper-a4 .pers-eval-table th, .paper-a4 .pers-eval-table td { padding: 3px 4px !important; }
+    .paper-a4, .paper-a4 *, .cover-frame, .cover-frame * { font-family: Arial, Helvetica, sans-serif !important; }
+    .paper-a4 { font-size: 10pt; line-height: 1.35 !important; }
+    .paper-a4.landscape { font-size: 8.2pt !important; line-height: 1.18 !important; }
+    .paper-a4 .doc-table { width: 100% !important; max-width: 100% !important; }
+    .paper-a4 .doc-table th, .paper-a4 .doc-table td { padding: 3px 5px !important; }    .paper-a4 { font-size: 10pt; line-height: 1.35 !important; }
+    .paper-a4.landscape { font-size: 9pt !important; line-height: 1.25 !important; }
     html, body {
       background: white !important;
       margin: 0 !important;
@@ -133,22 +334,34 @@
       max-width: 210mm !important;
       min-height: auto !important;
       height: auto !important;
-      padding: 12mm 14mm !important;
+      padding: 8mm 10mm !important;
       box-sizing: border-box !important;
       overflow: visible !important;
       page-break-inside: auto;
       break-inside: auto;
+    }
+    .print-page-wrap {
+      padding: 4mm 6mm !important;
+      box-sizing: border-box !important;
     }
     .paper-a4.landscape {
       width: 297mm !important;
       max-width: 297mm !important;
       min-height: auto !important;
       height: auto !important;
-      padding: 10mm 12mm !important;
+      padding: 7mm 9mm !important;
       box-sizing: border-box !important;
       overflow: visible !important;
       page-break-inside: auto;
       break-inside: auto;
+    }
+    .paper-a4.landscape .doc-table th,
+    .paper-a4.landscape .doc-table td {
+      padding-top: 2px !important;
+      padding-bottom: 2px !important;
+    }
+    .paper-a4.landscape .no-border-table:last-child {
+      margin-top: 8px !important;
     }
     .paper-a4 thead {
       display: table-header-group;
@@ -190,6 +403,35 @@
       break-before: avoid;
     }
   }
+
+  .arit-eval-table th,
+  .arit-eval-table td {
+    vertical-align: middle !important;
+  }
+  .arit-eval-table .col-vol,
+  .arit-eval-table .col-sat {
+    text-align: center !important;
+    vertical-align: middle !important;
+  }
+
+
+  .paper-a4.baep-single-page {
+    padding: 15mm 18mm !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+  }
+  .paper-a4.baep-uniform-sheet {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+  }
+  .paper-a4.baep-uniform-sheet p,
+  .paper-a4.baep-uniform-sheet td,
+  .paper-a4.baep-uniform-sheet th,
+  .paper-a4.baep-uniform-sheet div {
+    font-family: Arial, Helvetica, sans-serif !important;
+  }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -823,6 +1065,24 @@
           <span class="px-3 py-1 bg-white border border-slate-300 rounded-t font-semibold text-[#5e3585] shadow-2xs">Form_Responses ▾</span>
         </div>
         <span id="gsheet-db-row-count" class="text-slate-600 font-medium">0 baris data</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP UNGGAH FOLDER (UPLOAD FOLDER) -->
+  <div id="modal-upload-folder-alert" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4" onclick="if(event.target===this) closeUploadFolderAlertModal()">
+    <div class="bg-white rounded-xl border border-slate-300 shadow-xl max-w-md w-full overflow-hidden">
+      <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="text-xs font-bold text-slate-800">Unggah Folder</div>
+        <button type="button" onclick="closeUploadFolderAlertModal()" class="text-slate-500 hover:text-slate-800 text-xs font-bold px-2 py-0.5 rounded cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-4 text-xs text-slate-700 leading-relaxed whitespace-pre-line">
+        <p id="upload-folder-alert-message" class="font-medium text-slate-800"></p>
+        <div class="flex justify-end">
+          <button type="button" onclick="closeUploadFolderAlertModal()" class="px-4 py-1.5 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded cursor-pointer">
+            OK
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -2110,15 +2370,15 @@ async function handleBulkFolderUpload(e) {
 
   const matchedKeys = UPLOAD_SEQUENCE.filter(k => Boolean(matched[k]));
   if (matchedKeys.length === 0 && masterFormLoadedCount === 0) {
-    alert(
-      'Tidak ditemukan berkas yang sesuai dengan aturan nama dan format di dalam folder tersebut.\n\n' +
-      'Aturan berkas yang dikenali:\n' +
-      '- HPS: nama berkas mengandung HPS (.xlsx / .xls / .csv)\n' +
-      '- Penawaran: nama berkas diawali penawaran- (.xlsx)\n' +
-      '- Kualifikasi: nama berkas diawali Kualifikasi- (.pdf)\n' +
-      '- Summary: nama berkas mengandung Summary- (.pdf)\n' +
-      '- Dokmil: nama berkas mengandung dokmil atau isi berkas sesuai Dokmil (.pdf)\n' +
-      '- Data Isian Form: berkas Excel (.xlsx/.xls/.csv) yang memuat label SKPD, BPBJ, Daerah, SK PP, PP, PPK, dan lainnya.'
+    openUploadFolderAlertModal(
+      'Tidak ada berkas di dalam folder yang sesuai dengan ketentuan nama dan format.\n\n' +
+      'Ketentuan berkas yang dikenali:\n' +
+      '• HPS: nama berkas mengandung kata HPS (.xlsx / .xls / .csv)\n' +
+      '• Penawaran: nama berkas diawali penawaran- (.xlsx)\n' +
+      '• Kualifikasi: nama berkas diawali Kualifikasi- (.pdf)\n' +
+      '• Summary: nama berkas mengandung kata Summary- (.pdf)\n' +
+      '• Dokmil: nama berkas mengandung kata dokmil atau isi berkas sesuai dengan Dokmil (.pdf)\n' +
+      '• Data Isian Form: berkas Excel (.xlsx / .xls / .csv) yang berisi kolom/label SKPD, BPBJ, Daerah, SK PP, PP, PPK, dan lainnya.'
     );
     if (e && e.target) e.target.value = '';
     return;
@@ -2595,6 +2855,8 @@ function downloadTotalSelisihPdf() {
   };
   window.addEventListener("afterprint", restoreTitle);
   setTimeout(() => {
+    if (typeof applyDynamicPdfDocumentTitle === "function") applyDynamicPdfDocumentTitle();
+
     window.print();
     setTimeout(() => {
       if (document.title !== prevTitle) document.title = prevTitle;
@@ -2767,43 +3029,62 @@ function buildAllDocuments() {
       id: 'administrasi',
       title: '3. Administrasi',
       html: `
-        <div class="paper-a4 landscape">
+        <div class="paper-a4 no-kop-sheet landscape" style="padding: 12mm 14mm; font-size: 8.5pt; line-height: 1.25;">
           <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:8px;">EVALUASI ADMINISTRASI</div>
           ${headerIdentitasPaketHtml()}
-          <table class="doc-table" style="font-size:7.5pt;">
+          <table class="doc-table adm-eval-table" style="font-size:7.2pt; line-height:1.18; table-layout:fixed; width:100% !important; max-width:100% !important;">
+            <colgroup>
+              <col style="width:3.2%;">
+              <col style="width:14.8%;">
+              <col style="width:5.5%;">
+              <col style="width:5.5%;">
+              <col style="width:5.5%;">
+              <col style="width:5.5%;">
+              <col style="width:5.5%;">
+              <col style="width:5.5%;">
+              <col style="width:5.5%;">
+              <col style="width:6.0%;">
+              <col style="width:5.5%;">
+              <col style="width:6.5%;">
+              <col style="width:5.5%;">
+              <col style="width:5.5%;">
+              <col style="width:6.0%;">
+              <col style="width:9.1%;">
+              <col style="width:7.1%;">
+            </colgroup>
             <thead>
               <tr>
-                <th rowspan="2" style="width:25px;">No.</th>
-                <th rowspan="2" style="width:130px;">Nama Penawar</th>
-                <th colspan="2">Surat Penawaran</th>
-                <th colspan="7">Dokumen Penawaran</th>
-                <th rowspan="2">Surat Kuasa sesuai yang disyaratkan (apabila ada)</th>
-                <th colspan="3">Surat Kuasa</th>
-                <th rowspan="2">Hasil Evaluasi Administrasi</th>
-                <th rowspan="2">Keterangan</th>
+                <th rowspan="2" style="font-weight:normal;">No.</th>
+                <th rowspan="2" style="font-weight:normal;">Nama Penawar</th>
+                <th colspan="2" style="font-weight:normal;">Surat Penawaran</th>
+                <th colspan="7" style="font-weight:normal;">Dokumen Penawaran</th>
+                <th rowspan="2" style="font-weight:normal;">Surat Kuasa sesuai yang disyaratkan (apabila ada)</th>
+                <th colspan="3" style="font-weight:normal;">Surat Kuasa</th>
+                <th rowspan="2" style="font-weight:normal;">Hasil Evaluasi Administrasi</th>
+                <th rowspan="2" style="font-weight:normal;">Keterangan</th>
               </tr>
               <tr>
-                <th>Jangka waktu berlakunya surat penawaran tidak kurang dari waktu yang ditetapkan</th>
-                <th>Isi Sesuai yang Disyaratkan</th>
-                <th>Dokumen Teknis</th>
-                <th>Dokumen Harga</th>
-                <th>Nama penawar yang dijamin sesuai</th>
-                <th>Nilai sesuai yang diisyaratkan</th>
-                <th>Nilai angka dan huruf sesuai yang disyaratkan</th>
-                <th>Nama Pengguna Jasa, Nama Paket sesuai yang disyaratkan</th>
-                <th>Isi sesuai yang disyaratkan</th>
-                <th>Ditandatangani oleh yang berhak</th>
-                <th>Nama penerima kuasa harus tercantum dalam akte</th>
-                <th>Dalam hal kemitraan, surat kuasa ditandatangani oleh anggota KSO</th>
+                <th style="font-weight:normal;">Jangka waktu berlakunya surat penawaran tidak kurang dari waktu yang ditetapkan</th>
+                <th style="font-weight:normal;">Isi Sesuai yang Disyaratkan</th>
+                <th style="font-weight:normal;">Dokumen Teknis</th>
+                <th style="font-weight:normal;">Dokumen Harga</th>
+                <th style="font-weight:normal;">Nama penawar yang dijamin sesuai</th>
+                <th style="font-weight:normal;">Nilai sesuai yang diisyaratkan</th>
+                <th style="font-weight:normal;">Nilai angka dan huruf sesuai yang disyaratkan</th>
+                <th style="font-weight:normal;">Nama Pengguna Jasa, Nama Paket sesuai yang disyaratkan</th>
+                <th style="font-weight:normal;">Isi sesuai yang disyaratkan</th>
+                <th style="font-weight:normal;">Ditandatangani oleh yang berhak</th>
+                <th style="font-weight:normal;">Nama penerima kuasa harus tercantum dalam akte</th>
+                <th style="font-weight:normal;">Dalam hal kemitraan, surat kuasa ditandatangani oleh anggota KSO</th>
               </tr>
               <tr>
-                <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>6</th><th>7</th><th>8</th><th>9</th><th>7</th><th>8</th>
+                <th style="font-weight:normal;">1</th><th style="font-weight:normal;">2</th><th style="font-weight:normal;">3</th><th style="font-weight:normal;">4</th><th style="font-weight:normal;">5</th><th style="font-weight:normal;">6</th><th style="font-weight:normal;">8</th><th style="font-weight:normal;">9</th><th style="font-weight:normal;">10</th><th style="font-weight:normal;">11</th><th style="font-weight:normal;">12</th><th style="font-weight:normal;">6</th><th style="font-weight:normal;">7</th><th style="font-weight:normal;">8</th><th style="font-weight:normal;">9</th><th style="font-weight:normal;">7</th><th style="font-weight:normal;">8</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td style="text-align:center;">1</td>
-                <td>${state.namaPerusahaan}</td>
+                <td style="text-align:left;">${state.namaPerusahaan}</td>
                 <td style="text-align:center;">&#10003;</td>
                 <td style="text-align:center;">&#10003;</td>
                 <td style="text-align:center;">&#10003;</td>
@@ -2847,37 +3128,52 @@ function buildAllDocuments() {
       id: 'kualifikasi',
       title: '4. Kualifikasi',
       html: `
-        <div class="paper-a4 landscape">
+        <div class="paper-a4 no-kop-sheet landscape" style="padding: 12mm 14mm; font-size: 8.5pt; line-height: 1.25;">
           <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:8px;">EVALUASI KUALIFIKASI</div>
           ${headerIdentitasPaketHtml()}
-          <table class="doc-table" style="font-size:7pt;">
+          <table class="doc-table kual-eval-table" style="font-size:6.9pt; line-height:1.16; table-layout:fixed; width:100% !important; max-width:100% !important;">
+            <colgroup>
+              <col style="width:3.0%;">
+              <col style="width:13.5%;">
+              <col style="width:11.5%;">
+              <col style="width:10.5%;">
+              <col style="width:6.5%;">
+              <col style="width:9.0%;">
+              <col style="width:8.0%;">
+              <col style="width:8.5%;">
+              <col style="width:8.5%;">
+              <col style="width:6.0%;">
+              <col style="width:5.5%;">
+              <col style="width:5.5%;">
+              <col style="width:5.5%;">
+            </colgroup>
             <thead>
               <tr>
-                <th rowspan="2" style="width:24px;">No.</th>
-                <th rowspan="2" style="width:115px;">Nama Penawar</th>
-                <th colspan="9">Penilaian Kualifikasi (Lulus/Gugur)</th>
-                <th rowspan="2" style="width:85px;">Hasil Evaluasi Kualifikasi</th>
-                <th rowspan="2" style="width:60px;">Keterangan</th>
+                <th rowspan="2" style="font-weight:normal;">No.</th>
+                <th rowspan="2" style="font-weight:normal;">Nama Penawar</th>
+                <th colspan="9" style="font-weight:normal;">Penilaian Kualifikasi (Lulus/Gugur)</th>
+                <th rowspan="2" style="font-weight:normal;">Hasil Evaluasi Kualifikasi</th>
+                <th rowspan="2" style="font-weight:normal;">Keterangan</th>
               </tr>
               <tr>
-                <th>Memiliki Izin Usaha ${state.kbli}</th>
-                <th>Memiliki Sertifikat Badan Usaha ${state.sbu}</th>
-                <th>Memiliki TDP atau NIB</th>
-                <th>Memiliki akta perubahan perusahaan dan akta perubahan perusahaan (apabila ada perubahan)</th>
-                <th>Memiliki status valid keterangan Wajib Pajak berdasarkan hasil Konfirmasi Status Wajib Pajak [Valid/Tidak Valid]</th>
-                <th>Memiliki pengalaman pekerjaan sesuai dengan subklasifikasi SBU yang disyaratkan paling kurang 1 pekerjaan dalam kurun waktu 4 tahun terakhir</th>
-                <th>Tidak dalam pengawasan pengadilan, tidak bangkrut, kegiatan usahanya tidak sedang dihentikan / tidak masuk Daftar Hitam</th>
-                <th>Memiliki Data Pemilik Manfaat / Bukti Lapor</th>
-                <th>Memenuhi Sisa Kemampuan Paket (SKP)</th>
+                <th style="font-weight:normal;">Memiliki Izin Usaha ${state.kbli}</th>
+                <th style="font-weight:normal;">Memiliki Sertifikat Badan Usaha ${state.sbu}</th>
+                <th style="font-weight:normal;">Memiliki TDP atau NIB</th>
+                <th style="font-weight:normal;">Memiliki akta perubahan perusahaan dan akta perubahan perusahaan (apabila ada perubahan)</th>
+                <th style="font-weight:normal;">Memiliki status valid keterangan Wajib Pajak berdasarkan hasil Konfirmasi Status Wajib Pajak [Valid/Tidak Valid]</th>
+                <th style="font-weight:normal;">Memiliki pengalaman pekerjaan sesuai dengan subklasifikasi SBU yang disyaratkan paling kurang 1 pekerjaan dalam kurun waktu 4 tahun terakhir</th>
+                <th style="font-weight:normal;">Tidak dalam pengawasan pengadilan, tidak bangkrut, kegiatan usahanya tidak sedang dihentikan / tidak masuk Daftar Hitam</th>
+                <th style="font-weight:normal;">Memiliki Data Pemilik Manfaat / Bukti Lapor</th>
+                <th style="font-weight:normal;">Memenuhi Sisa Kemampuan Paket (SKP)</th>
               </tr>
               <tr>
-                <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>-</th><th>10</th><th>11</th><th>12</th>
+                <th style="font-weight:normal;">1</th><th style="font-weight:normal;">2</th><th style="font-weight:normal;">3</th><th style="font-weight:normal;">4</th><th style="font-weight:normal;">5</th><th style="font-weight:normal;">6</th><th style="font-weight:normal;">7</th><th style="font-weight:normal;">8</th><th style="font-weight:normal;">9</th><th style="font-weight:normal;">-</th><th style="font-weight:normal;">10</th><th style="font-weight:normal;">11</th><th style="font-weight:normal;">12</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td style="text-align:center;">1</td>
-                <td>${state.namaPerusahaan}<br><small><em>(${state.aktaInfo})</em></small></td>
+                <td style="text-align:left;">${state.namaPerusahaan}<br><small><em>(${state.aktaInfo})</em></small></td>
                 <td style="text-align:center;">&#10003;</td>
                 <td style="text-align:center;">&#10003;</td>
                 <td style="text-align:center;">&#10003;</td>
@@ -2916,7 +3212,7 @@ function buildAllDocuments() {
       id: 'eval_peralatan',
       title: '5. Evaluasi Peralatan',
       html: `
-        <div class="paper-a4 landscape">
+        <div class="paper-a4 no-kop-sheet landscape">
           <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:8px;">EVALUASI PERALATAN</div>
           ${headerIdentitasPaketHtml()}
           <table class="doc-table" style="font-size:8.5pt;">
@@ -2982,7 +3278,7 @@ function buildAllDocuments() {
       id: 'eval_rkk',
       title: '6. Evaluasi RKK',
       html: `
-        <div class="paper-a4">
+        <div class="paper-a4 no-kop-sheet">
           <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:8px;">Evaluasi Rencana Keselamatan Konstruksi</div>
           ${headerIdentitasPaketHtml()}
           <table class="doc-table" style="font-size:8.5pt;">
@@ -3028,18 +3324,30 @@ function buildAllDocuments() {
       id: 'eval_personel',
       title: '7. Evaluasi Personel',
       html: `
-        <div class="paper-a4 landscape">
+        <div class="paper-a4 no-kop-sheet landscape" style="padding: 12mm 14mm; font-size: 8.5pt; line-height: 1.24;">
           <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:8px;">EVALUASI PERSONIL</div>
           ${headerIdentitasPaketHtml()}
-          <table class="doc-table" style="font-size:8pt;">
+          <table class="doc-table pers-eval-table" style="font-size:8pt; line-height:1.18; table-layout:fixed; width:100% !important; max-width:100% !important;">
+            <colgroup>
+              <col style="width:3.5%;">
+              <col style="width:11.0%;">
+              <col style="width:9.5%;">
+              <col style="width:16.5%;">
+              <col style="width:13.5%;">
+              <col style="width:9.5%;">
+              <col style="width:16.5%;">
+              <col style="width:6.5%;">
+              <col style="width:11.0%;">
+              <col style="width:8.5%;">
+            </colgroup>
             <thead>
               <tr>
-                <th rowspan="2" style="width:28px;">No.</th>
+                <th rowspan="2">No.</th>
                 <th colspan="3">Persyaratan Didalam Dokumen Non Tender</th>
                 <th colspan="3">Dokumen Penawaran</th>
-                <th rowspan="2" style="width:65px;">Evaluasi Personil</th>
-                <th rowspan="2" style="width:110px;">Hasil Evaluasi Personil</th>
-                <th rowspan="2" style="width:100px;">Keterangan</th>
+                <th rowspan="2">Evaluasi Personil</th>
+                <th rowspan="2">Hasil Evaluasi Personil</th>
+                <th rowspan="2">Keterangan</th>
               </tr>
               <tr>
                 <th>Jabatan</th><th>Pengalaman Kerja</th><th>Sertifikat Kompetensi Kerja</th>
@@ -3051,35 +3359,35 @@ function buildAllDocuments() {
             </thead>
             <tbody>
               <tr style="background:#f9fafb; font-weight:bold;">
-                <td style="text-align:center;">1</td>
-                <td colspan="6">${state.namaPerusahaan}</td>
-                <td style="text-align:center;">${symPo(state.evalPersonil)}</td>
+                <td style="text-align:center; white-space:nowrap;">1</td>
+                <td colspan="6" style="text-align:left; word-wrap:break-word; overflow-wrap:break-word;">${state.namaPerusahaan}</td>
+                <td style="text-align:center; white-space:nowrap;">${symPo(state.evalPersonil)}</td>
                 <td style="text-align:center;">${state.evalPersonil === 'P' ? 'Memenuhi Syarat' : 'Tidak Memenuhi Syarat'}</td>
-                <td></td>
+                <td style="text-align:center;"></td>
               </tr>
               <tr>
-                <td style="text-align:center;">1</td>
-                <td>Pelaksana</td>
-                <td style="text-align:center;">${state.pengalamanPelaksana} Tahun</td>
-                <td>Pelaksana Lapangan Pekerjaan Drainase Perkotaan</td>
-                <td>Pelaksana<br><small>Nama : ${state.namaPelaksana}</small></td>
-                <td style="text-align:center;">${state.pengalamanPelaksana} Tahun</td>
-                <td>${state.skkPelaksana}</td>
-                <td style="text-align:center;">${symPo(state.evalPersonil)}</td>
+                <td style="text-align:center; white-space:nowrap;">1</td>
+                <td style="text-align:left;">Pelaksana</td>
+                <td style="text-align:center; white-space:nowrap;">${state.pengalamanPelaksana} Tahun</td>
+                <td style="text-align:left; word-wrap:break-word; overflow-wrap:break-word;">Pelaksana Lapangan Pekerjaan Drainase Perkotaan</td>
+                <td style="text-align:left; word-wrap:break-word; overflow-wrap:break-word;">Pelaksana<br><small>Nama : ${state.namaPelaksana}</small></td>
+                <td style="text-align:center; white-space:nowrap;">${state.pengalamanPelaksana} Tahun</td>
+                <td style="text-align:left; word-wrap:break-word; overflow-wrap:break-word;">${state.skkPelaksana}</td>
+                <td style="text-align:center; white-space:nowrap;">${symPo(state.evalPersonil)}</td>
                 <td style="text-align:center;">${state.evalPersonil === 'P' ? 'Memenuhi Syarat' : 'Tidak Memenuhi Syarat'}</td>
-                <td></td>
+                <td style="text-align:center;"></td>
               </tr>
               <tr>
-                <td style="text-align:center;">2</td>
-                <td>Petugas K3</td>
-                <td style="text-align:center;">${state.pengalamanK3} Tahun</td>
-                <td>SKK Petugas K3</td>
-                <td>Petugas K3<br><small>Nama : ${state.namaK3}</small></td>
-                <td style="text-align:center;">${state.pengalamanK3} Tahun</td>
-                <td>${state.skkK3}</td>
-                <td style="text-align:center;">&#10003;</td>
+                <td style="text-align:center; white-space:nowrap;">2</td>
+                <td style="text-align:left;">Petugas K3</td>
+                <td style="text-align:center; white-space:nowrap;">${state.pengalamanK3} Tahun</td>
+                <td style="text-align:left; word-wrap:break-word; overflow-wrap:break-word;">SKK Petugas K3</td>
+                <td style="text-align:left; word-wrap:break-word; overflow-wrap:break-word;">Petugas K3<br><small>Nama : ${state.namaK3}</small></td>
+                <td style="text-align:center; white-space:nowrap;">${state.pengalamanK3} Tahun</td>
+                <td style="text-align:left; word-wrap:break-word; overflow-wrap:break-word;">${state.skkK3}</td>
+                <td style="text-align:center; white-space:nowrap;">&#10003;</td>
                 <td style="text-align:center;">Memenuhi Syarat</td>
-                <td></td>
+                <td style="text-align:center;"></td>
               </tr>
             </tbody>
           </table>
@@ -3106,7 +3414,7 @@ function buildAllDocuments() {
       id: 'skp',
       title: '8. SKP',
       html: `
-        <div class="paper-a4">
+        <div class="paper-a4 no-kop-sheet">
           <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:10px;">SISA KEMAMPUAN PAKET ( SKP )</div>
           <table class="no-border-table" style="width:100%; margin-bottom:10px;">
             <tr><td style="width:150px;">Kegiatan</td><td style="width:10px;">:</td><td>${state.kegiatan}</td></tr>
@@ -3144,32 +3452,52 @@ function buildAllDocuments() {
       id: 'aritmatik',
       title: '9. Aritmatik',
       html: `
-        <div class="paper-a4 landscape">
-          <div style="text-align:center; font-weight:bold; font-size:11pt; margin-bottom:6px;">KOREKSI ARITMATIK</div>
-          <table class="no-border-table" style="width:100%; margin-bottom:6px; font-size:8.5pt;">
-            <tr><td style="width:100px;">KEGIATAN</td><td style="width:10px;">:</td><td>${state.kegiatan}</td><td style="width:100px;">PAGU DANA</td><td style="width:10px;">:</td><td>${fmtRp(state.nilaiPagu)}</td></tr>
-            <tr><td>PAKET</td><td>:</td><td>${state.pekerjaan}</td><td>HPS</td><td>:</td><td>${fmtRp(state.nilaiHps)}</td></tr>
+        <div class="paper-a4 no-kop-sheet landscape arit-print-sheet" style="padding: 6mm 8mm; font-size: 7.6pt; line-height: 1.12;">
+          <div style="text-align:center; font-weight:bold; font-size:10.5pt; margin-bottom:4px;">KOREKSI ARITMATIK</div>
+          <table class="no-border-table" style="width:100%; margin-bottom:6px; font-size:8.2pt;">
+            <tr><td style="width:95px;">KEGIATAN</td><td style="width:10px;">:</td><td>${state.kegiatan}</td><td style="width:95px;">PAGU DANA</td><td style="width:10px;">:</td><td style="white-space:nowrap;">${fmtRp(state.nilaiPagu)}</td></tr>
+            <tr><td>PAKET</td><td>:</td><td>${state.pekerjaan}</td><td>HPS</td><td>:</td><td style="white-space:nowrap;">${fmtRp(state.nilaiHps)}</td></tr>
             <tr><td>PENYEDIA</td><td>:</td><td colspan="4"><strong>${state.namaPerusahaan}</strong></td></tr>
           </table>
-          <table class="doc-table" style="font-size:7.2pt;">
+          <table class="doc-table arit-eval-table" style="font-size:6.8pt; line-height:1.15; table-layout:fixed; width:100% !important; max-width:100% !important;">
+            <colgroup>
+              <col style="width:2.6%;">
+              <col style="width:18.6%;">
+              <col style="width:3.7%;">
+              <col style="width:3.5%;">
+              <col style="width:7.0%;">
+              <col style="width:7.4%;">
+              <col style="width:3.7%;">
+              <col style="width:3.5%;">
+              <col style="width:7.0%;">
+              <col style="width:7.4%;">
+              <col style="width:3.7%;">
+              <col style="width:3.5%;">
+              <col style="width:7.0%;">
+              <col style="width:7.4%;">
+              <col style="width:6.8%;">
+              <col style="width:4.6%;">
+              <col style="width:5.6%;">
+              <col style="width:5.6%;">
+            </colgroup>
             <thead>
               <tr>
-                <th rowspan="2" style="width:24px;">NO</th>
+                <th rowspan="2">NO</th>
                 <th rowspan="2">URAIAN</th>
-                <th rowspan="2" style="width:40px;">Volume</th>
-                <th rowspan="2" style="width:38px;">Satuan</th>
+                <th rowspan="2">Vol</th>
+                <th rowspan="2">Sat</th>
                 <th colspan="2">HARGA PERKIRAAN SENDIRI (HPS)</th>
                 <th colspan="4">PENAWARAN</th>
                 <th colspan="4">PENAWARAN TERKOREKSI</th>
-                <th rowspan="2" style="width:55px;">Koreksi</th>
-                <th rowspan="2" style="width:45px;">PERSENTASE (%)</th>
-                <th rowspan="2" style="width:52px;">KESIMPULAN</th>
-                <th rowspan="2" style="width:48px;">KETERANGAN</th>
+                <th rowspan="2">Koreksi</th>
+                <th rowspan="2">% HPS</th>
+                <th rowspan="2">KESIMPULAN</th>
+                <th rowspan="2">KET</th>
               </tr>
               <tr>
-                <th>HARGA SATUAN (Rp.)</th><th>JUMLAH HARGA (Rp.)</th>
-                <th>Vol</th><th>Sat</th><th>HARGA SATUAN (Rp.)</th><th>JUMLAH HARGA (Rp.)</th>
-                <th>Vol</th><th>Sat</th><th>HARGA SATUAN (Rp.)</th><th>JUMLAH HARGA (Rp.)</th>
+                <th>SATUAN (Rp.)</th><th>JUMLAH (Rp.)</th>
+                <th>Vol</th><th>Sat</th><th>SATUAN (Rp.)</th><th>JUMLAH (Rp.)</th>
+                <th>Vol</th><th>Sat</th><th>SATUAN (Rp.)</th><th>JUMLAH (Rp.)</th>
               </tr>
             </thead>
             <tbody>
@@ -3185,35 +3513,35 @@ function buildAllDocuments() {
                 const ket = kes === 'Timpang' ? 'Klarifikasi' : '-';
                 return `
                   <tr>
-                    <td style="text-align:center;">${it.no}</td>
-                    <td>${it.uraian}</td>
-                    <td style="text-align:right;">${fmtVol(it.vol)}</td>
-                    <td style="text-align:center;">${it.sat}</td>
-                    <td style="text-align:right;">${fmtRp(it.hps)}</td>
-                    <td style="text-align:right;">${fmtRp(jHps)}</td>
-                    <td style="text-align:right;">${fmtVol(it.vol)}</td>
-                    <td style="text-align:center;">${it.sat}</td>
-                    <td style="text-align:right;">${fmtRp(it.pen)}</td>
-                    <td style="text-align:right;">${fmtRp(jPen)}</td>
-                    <td style="text-align:right;">${fmtVol(it.vol)}</td>
-                    <td style="text-align:center;">${it.sat}</td>
-                    <td style="text-align:right;">${fmtRp(it.pen)}</td>
-                    <td style="text-align:right;">${fmtRp(jPen)}</td>
-                    <td style="text-align:right;">${fmtRp(kor)}</td>
-                    <td style="text-align:center;">${pct.toFixed(2)}</td>
-                    <td style="text-align:center;">${kes}</td>
-                    <td style="text-align:center;">${ket}</td>
+                    <td style="text-align:center; vertical-align:middle; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${it.no}</td>
+                    <td style="text-align:left; vertical-align:middle; word-wrap:break-word; overflow-wrap:break-word;">${it.uraian}</td>
+                    <td class="col-vol" style="text-align:center !important; vertical-align:middle !important; white-space:nowrap; word-break:normal; overflow-wrap:normal; padding-left:1px !important; padding-right:1px !important;">${fmtVol(it.vol)}</td>
+                    <td class="col-sat" style="text-align:center !important; vertical-align:middle !important; white-space:nowrap; word-break:normal; overflow-wrap:normal; padding-left:1px !important; padding-right:1px !important;">${it.sat}</td>
+                    <td style="text-align:right; vertical-align:middle; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(it.hps)}</td>
+                    <td style="text-align:right; vertical-align:middle; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(jHps)}</td>
+                    <td class="col-vol" style="text-align:center !important; vertical-align:middle !important; white-space:nowrap; word-break:normal; overflow-wrap:normal; padding-left:1px !important; padding-right:1px !important;">${fmtVol(it.vol)}</td>
+                    <td class="col-sat" style="text-align:center !important; vertical-align:middle !important; white-space:nowrap; word-break:normal; overflow-wrap:normal; padding-left:1px !important; padding-right:1px !important;">${it.sat}</td>
+                    <td style="text-align:right; vertical-align:middle; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(it.pen)}</td>
+                    <td style="text-align:right; vertical-align:middle; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(jPen)}</td>
+                    <td class="col-vol" style="text-align:center !important; vertical-align:middle !important; white-space:nowrap; word-break:normal; overflow-wrap:normal; padding-left:1px !important; padding-right:1px !important;">${fmtVol(it.vol)}</td>
+                    <td class="col-sat" style="text-align:center !important; vertical-align:middle !important; white-space:nowrap; word-break:normal; overflow-wrap:normal; padding-left:1px !important; padding-right:1px !important;">${it.sat}</td>
+                    <td style="text-align:right; vertical-align:middle; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(it.pen)}</td>
+                    <td style="text-align:right; vertical-align:middle; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(jPen)}</td>
+                    <td style="text-align:right; vertical-align:middle; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(kor)}</td>
+                    <td style="text-align:center; vertical-align:middle; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${pct.toFixed(2)}</td>
+                    <td style="text-align:center; vertical-align:middle; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${kes}</td>
+                    <td style="text-align:center; vertical-align:middle; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${ket}</td>
                   </tr>
                 `;
               }).join('')}
-              <tr style="font-weight:bold;"><td colspan="4" style="text-align:right;">Sub Total</td><td></td><td style="text-align:right;">${fmtRp(tot.subHps)}</td><td colspan="3"></td><td style="text-align:right;">${fmtRp(tot.subPen)}</td><td colspan="3"></td><td style="text-align:right;">${fmtRp(tot.subPen)}</td><td colspan="4"></td></tr>
-              <tr style="font-weight:bold;"><td colspan="4" style="text-align:right;">PPN 11 %</td><td></td><td style="text-align:right;">${fmtRp(tot.ppnHps)}</td><td colspan="3"></td><td style="text-align:right;">${fmtRp(tot.ppnPen)}</td><td colspan="3"></td><td style="text-align:right;">${fmtRp(tot.ppnPen)}</td><td colspan="4"></td></tr>
-              <tr style="font-weight:bold; background:#e5e7eb;"><td colspan="4" style="text-align:right;">T O T A L</td><td></td><td style="text-align:right;">${fmtRp(tot.totHps)}</td><td colspan="3"></td><td style="text-align:right;">${fmtRp(tot.totPen)}</td><td colspan="3"></td><td style="text-align:right;">${fmtRp(tot.totPen)}</td><td colspan="4"></td></tr>
-              <tr style="font-weight:bold;"><td colspan="4" style="text-align:right;">TOTAL DIBULATKAN</td><td></td><td style="text-align:right;">${fmtRp(tot.totHpsRound)}</td><td colspan="12"></td></tr>
-              <tr style="font-weight:bold;"><td colspan="4" style="text-align:right;">PEMBULATAN</td><td></td><td style="text-align:right;">${fmtRp(state.nilaiHps)}</td><td colspan="12"></td></tr>
+              <tr style="font-weight:bold;"><td colspan="4" style="text-align:right;">Sub Total</td><td></td><td style="text-align:right; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(tot.subHps)}</td><td colspan="3"></td><td style="text-align:right; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(tot.subPen)}</td><td colspan="3"></td><td style="text-align:right; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(tot.subPen)}</td><td colspan="4"></td></tr>
+              <tr style="font-weight:bold;"><td colspan="4" style="text-align:right;">PPN 11 %</td><td></td><td style="text-align:right; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(tot.ppnHps)}</td><td colspan="3"></td><td style="text-align:right; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(tot.ppnPen)}</td><td colspan="3"></td><td style="text-align:right; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(tot.ppnPen)}</td><td colspan="4"></td></tr>
+              <tr style="font-weight:bold; background:#e5e7eb;"><td colspan="4" style="text-align:right;">T O T A L</td><td></td><td style="text-align:right; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(tot.totHps)}</td><td colspan="3"></td><td style="text-align:right; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(tot.totPen)}</td><td colspan="3"></td><td style="text-align:right; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(tot.totPen)}</td><td colspan="4"></td></tr>
+              <tr style="font-weight:bold;"><td colspan="4" style="text-align:right;">TOTAL DIBULATKAN</td><td></td><td style="text-align:right; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(tot.totHpsRound)}</td><td colspan="12"></td></tr>
+              <tr style="font-weight:bold;"><td colspan="4" style="text-align:right;">PEMBULATAN</td><td></td><td style="text-align:right; white-space:normal; word-break:break-word; overflow-wrap:anywhere;">${fmtRp(state.nilaiHps)}</td><td colspan="12"></td></tr>
             </tbody>
           </table>
-          <table class="no-border-table" style="width:100%; margin-top:10px; font-size:8.5pt;">
+          <table class="no-border-table" style="width:100%; margin-top:10px; font-size:8.2pt;">
             <tr>
               <td style="width:50%; text-align:center;">
                 <div>Penyedia Jasa</div>
@@ -3238,7 +3566,7 @@ function buildAllDocuments() {
       id: 'wajar_harga',
       title: '10. Wajar Harga',
       html: `
-        <div class="paper-a4">
+        <div class="paper-a4 no-kop-sheet">
           <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:8px;">EVALUASI KEWAJARAN HARGA</div>
           ${headerIdentitasPaketHtml()}
           <table class="doc-table">
@@ -3280,7 +3608,7 @@ function buildAllDocuments() {
       id: 'rekap_teknis',
       title: '11. Rekap Teknis',
       html: `
-        <div class="paper-a4">
+        <div class="paper-a4 no-kop-sheet">
           <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:8px;">REKAP EVALUASI TEKNIS</div>
           ${headerIdentitasPaketHtml()}
           <table class="doc-table">
@@ -3405,7 +3733,7 @@ function buildAllDocuments() {
       id: 'daftar_hadir',
       title: '14. Daftar Hadir',
       html: `
-        <div class="paper-a4">
+        <div class="paper-a4 no-kop-sheet">
           <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:12px;">DAFTAR HADIR VERIFIKASI KUALIFIKASI</div>
           <table class="no-border-table" style="width:100%; margin-bottom:12px;">
             <tr><td style="width:140px;">Nama Kegiatan</td><td style="width:10px;">:</td><td>${state.kegiatan}</td></tr>
@@ -3436,7 +3764,7 @@ function buildAllDocuments() {
       id: 'hasil_verifikasi',
       title: '15. Hasil Verifikasi',
       html: `
-        <div class="paper-a4">
+        <div class="paper-a4 no-kop-sheet">
           <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:10px;">HASIL VERIFIKASI KUALIFIKASI</div>
           <table class="no-border-table" style="width:100%; margin-bottom:10px;">
             <tr><td style="width:140px;">Nama Kegiatan</td><td style="width:10px;">:</td><td>${state.kegiatan}</td></tr>
@@ -3492,52 +3820,63 @@ function buildAllDocuments() {
       id: 'baep',
       title: '16. BAEP',
       html: `
-        <div class="paper-a4">
+        <div class="paper-a4 baep-single-page" style="padding: 15mm 18mm; font-size: 10pt; line-height: 1.35;">
           ${kopSuratHtml()}
-          <div style="text-align:center; font-weight:bold; margin-bottom:8px;">
-            <div style="font-size:12pt;">BERITA ACARA HASIL EVALUASI PENAWARAN</div>
-            <div>Nomor : ${jBaep.nomor}</div>
+          <div style="text-align:center; font-weight:bold; margin-bottom:4px;">
+            <div style="font-size:10.5pt;">BERITA ACARA HASIL EVALUASI PENAWARAN</div>
+            <div style="font-size:8.8pt;">Nomor : ${jBaep.nomor}</div>
           </div>
-          <p style="text-align:justify;">
+          <p style="text-align:justify; margin: 2px 0 4px 0;">
             Pada hari ini ${jBaep.dt.hari} tanggal ${jBaep.dt.tglTerbilang} bulan ${jBaep.dt.bulan} tahun ${jBaep.dt.tahunTerbilang} telah dibuat Berita Acara Hasil Evaluasi Penawaran untuk Pekerjaan :
           </p>
-          <table class="no-border-table" style="width:100%; margin-bottom:8px;">
-            <tr><td style="width:150px;">Kegiatan</td><td style="width:10px;">:</td><td>${state.kegiatan}</td></tr>
-            <tr><td>Pekerjaan</td><td>:</td><td>${state.pekerjaan}</td></tr>
-            <tr><td>Nilai HPS</td><td>:</td><td>${fmtRp(state.nilaiHps)}</td></tr>
-            <tr><td>Metode Pengadaan</td><td>:</td><td>${state.metode}</td></tr>
-            <tr><td>Kualifikasi Usaha</td><td>:</td><td>${state.kualifikasiUsaha} (${state.tahun})</td></tr>
+          <table class="no-border-table" style="width:100%; margin-bottom:4px; font-size:8.4pt; line-height:1.15;">
+            <tr><td style="width:130px; padding:1px 2px;">Kegiatan</td><td style="width:8px; padding:1px 2px;">:</td><td style="padding:1px 2px;">${state.kegiatan}</td></tr>
+            <tr><td style="padding:1px 2px;">Pekerjaan</td><td style="padding:1px 2px;">:</td><td style="padding:1px 2px;">${state.pekerjaan}</td></tr>
+            <tr><td style="padding:1px 2px;">Nilai HPS</td><td style="padding:1px 2px;">:</td><td style="padding:1px 2px;">${fmtRp(state.nilaiHps)}</td></tr>
+            <tr><td style="padding:1px 2px;">Metode Pengadaan</td><td style="padding:1px 2px;">:</td><td style="padding:1px 2px;">${state.metode}</td></tr>
+            <tr><td style="padding:1px 2px;">Kualifikasi Usaha</td><td style="padding:1px 2px;">:</td><td style="padding:1px 2px;">${state.kualifikasiUsaha} (${state.tahun})</td></tr>
           </table>
-          <p><strong>A.</strong> Pembukaan Penawaran Dari ${state.jmlPendaftar} (${terbilangInt(state.jmlPendaftar)}) peserta yang mendaftar terdapat ${state.jmlPenawar} (${terbilangInt(state.jmlPenawar)}) peserta yang memasukan dokumen penawaran, yaitu :</p>
-          <table class="doc-table">
-            <thead><tr><th style="width:35px;">No.</th><th>Nama Perusahaan</th><th>Alamat Peserta</th><th>Nilai Penawaran (Rp)</th></tr></thead>
+          <p style="margin: 2px 0 2px 0;"><strong>A.</strong> Pembukaan Penawaran Dari ${state.jmlPendaftar} (${terbilangInt(state.jmlPendaftar)}) peserta yang mendaftar terdapat ${state.jmlPenawar} (${terbilangInt(state.jmlPenawar)}) peserta yang memasukan dokumen penawaran, yaitu :</p>
+          <table class="doc-table" style="font-size:8.0pt; line-height:1.14; margin: 2px 0 4px 0;">
+            <thead><tr><th style="width:32px; padding:2px 4px;">No.</th><th style="padding:2px 4px;">Nama Perusahaan</th><th style="padding:2px 4px;">Alamat Peserta</th><th style="width:130px; padding:2px 4px;">Nilai Penawaran (Rp)</th></tr></thead>
             <tbody>
-              <tr><td style="text-align:center;">1</td><td>${state.namaPerusahaan}</td><td>${state.alamatPerusahaan}</td><td style="text-align:right;">${fmtRp(tot.totPen)}</td></tr>
+              <tr><td style="text-align:center; padding:2px 4px;">1</td><td style="padding:2px 4px;">${state.namaPerusahaan}</td><td style="padding:2px 4px;">${state.alamatPerusahaan}</td><td style="text-align:right; padding:2px 4px;">${fmtRp(tot.totPen)}</td></tr>
             </tbody>
           </table>
-          <p><strong>B. Evaluasi Penawaran</strong></p>
-          <div style="font-weight:bold;">1. Evaluasi Administrasi</div>
-          <table class="doc-table">
-            <thead><tr><th style="width:35px;">No.</th><th>Nama Perusahaan</th><th>Hasil Evaluasi</th><th>Keterangan</th></tr></thead>
-            <tbody><tr><td style="text-align:center;">1</td><td>${state.namaPerusahaan}</td><td style="text-align:center;">${admKet}</td><td style="text-align:center;">${admKet === 'Lulus' ? 'Lanjut' : 'Tidak Lanjut'}</td></tr></tbody>
+          <p style="margin: 2px 0 2px 0;"><strong>B. Evaluasi Penawaran</strong></p>
+          <div style="font-weight:bold; font-size:8.3pt; margin-top:2px;">1. Evaluasi Administrasi</div>
+          <table class="doc-table" style="font-size:8.0pt; line-height:1.14; margin: 2px 0 3px 0;">
+            <thead><tr><th style="width:32px; padding:2px 4px;">No.</th><th style="padding:2px 4px;">Nama Perusahaan</th><th style="width:120px; padding:2px 4px;">Hasil Evaluasi</th><th style="width:100px; padding:2px 4px;">Keterangan</th></tr></thead>
+            <tbody><tr><td style="text-align:center; padding:2px 4px;">1</td><td style="padding:2px 4px;">${state.namaPerusahaan}</td><td style="text-align:center; padding:2px 4px;">${admKet}</td><td style="text-align:center; padding:2px 4px;">${admKet === 'Lulus' ? 'Lanjut' : 'Tidak Lanjut'}</td></tr></tbody>
           </table>
-          <div style="font-weight:bold;">2. Evaluasi Kualifikasi</div>
-          <table class="doc-table">
-            <thead><tr><th style="width:35px;">No.</th><th>Nama Perusahaan</th><th>Hasil Evaluasi Kualifikasi</th><th>Lulus / Gugur</th><th>Keterangan</th></tr></thead>
-            <tbody><tr><td style="text-align:center;">1</td><td>${state.namaPerusahaan}</td><td style="text-align:center;">${kualHasil}</td><td style="text-align:center;">${kualKet}</td><td style="text-align:center;">${kualKet === 'Lulus' ? 'Lanjut' : 'Tidak Lanjut'}</td></tr></tbody>
+          <div style="font-weight:bold; font-size:8.3pt; margin-top:2px;">2. Evaluasi Kualifikasi</div>
+          <table class="doc-table" style="font-size:8.0pt; line-height:1.14; margin: 2px 0 3px 0;">
+            <thead><tr><th style="width:32px; padding:2px 4px;">No.</th><th style="padding:2px 4px;">Nama Perusahaan</th><th style="width:135px; padding:2px 4px;">Hasil Evaluasi Kualifikasi</th><th style="width:85px; padding:2px 4px;">Lulus / Gugur</th><th style="width:90px; padding:2px 4px;">Keterangan</th></tr></thead>
+            <tbody><tr><td style="text-align:center; padding:2px 4px;">1</td><td style="padding:2px 4px;">${state.namaPerusahaan}</td><td style="text-align:center; padding:2px 4px;">${kualHasil}</td><td style="text-align:center; padding:2px 4px;">${kualKet}</td><td style="text-align:center; padding:2px 4px;">${kualKet === 'Lulus' ? 'Lanjut' : 'Tidak Lanjut'}</td></tr></tbody>
           </table>
-          <div style="font-weight:bold;">3. Evaluasi Teknis</div>
-          <table class="doc-table">
-            <thead><tr><th style="width:35px;">No.</th><th>Nama Perusahaan</th><th>Hasil Evaluasi</th><th>Keterangan</th></tr></thead>
-            <tbody><tr><td style="text-align:center;">1</td><td>${state.namaPerusahaan}</td><td style="text-align:center;">${teknisKet}</td><td style="text-align:center;">${teknisKet === 'Lulus' ? 'Lanjut' : 'Tidak Lanjut'}</td></tr></tbody>
+          <div style="font-weight:bold; font-size:8.3pt; margin-top:2px;">3. Evaluasi Teknis</div>
+          <table class="doc-table" style="font-size:8.0pt; line-height:1.14; margin: 2px 0 3px 0;">
+            <thead><tr><th style="width:32px; padding:2px 4px;">No.</th><th style="padding:2px 4px;">Nama Perusahaan</th><th style="width:120px; padding:2px 4px;">Hasil Evaluasi</th><th style="width:100px; padding:2px 4px;">Keterangan</th></tr></thead>
+            <tbody><tr><td style="text-align:center; padding:2px 4px;">1</td><td style="padding:2px 4px;">${state.namaPerusahaan}</td><td style="text-align:center; padding:2px 4px;">${teknisKet}</td><td style="text-align:center; padding:2px 4px;">${teknisKet === 'Lulus' ? 'Lanjut' : 'Tidak Lanjut'}</td></tr></tbody>
           </table>
-          <div style="font-weight:bold;">4. Evaluasi Harga</div>
-          <table class="doc-table">
-            <thead><tr><th style="width:35px;">No.</th><th>Nama Perusahaan</th><th>Penawaran</th><th>Hasil Evaluasi</th><th>Keterangan</th></tr></thead>
-            <tbody><tr><td style="text-align:center;">1</td><td>${state.namaPerusahaan}</td><td style="text-align:right;">${fmtRp(tot.totPen)}</td><td style="text-align:center;">Lulus</td><td style="text-align:center;">${tot.pctPen.toFixed(2)}%</td></tr></tbody>
+          <div style="font-weight:bold; font-size:8.3pt; margin-top:2px;">4. Evaluasi Harga</div>
+          <table class="doc-table" style="font-size:8.0pt; line-height:1.14; margin: 2px 0 4px 0;">
+            <thead><tr><th style="width:32px; padding:2px 4px;">No.</th><th style="padding:2px 4px;">Nama Perusahaan</th><th style="width:115px; padding:2px 4px;">Penawaran</th><th style="width:85px; padding:2px 4px;">Hasil Evaluasi</th><th style="width:80px; padding:2px 4px;">Keterangan</th></tr></thead>
+            <tbody><tr><td style="text-align:center; padding:2px 4px;">1</td><td style="padding:2px 4px;">${state.namaPerusahaan}</td><td style="text-align:right; padding:2px 4px;">${fmtRp(tot.totPen)}</td><td style="text-align:center; padding:2px 4px;">Lulus</td><td style="text-align:center; padding:2px 4px;">${tot.pctPen.toFixed(2)}%</td></tr></tbody>
           </table>
-          <p>Demikian berita acara dibuat dan ditandatangani pada hari, tanggal dan bulan sebagaimana tersebut diatas untuk dipergunakan sebagaimana mestinya.</p>
-          ${ttdPejabatRightHtml()}
+          <p style="margin: 3px 0 4px 0; font-size:8.3pt;">Demikian berita acara dibuat dan ditandatangani pada hari, tanggal dan bulan sebagaimana tersebut diatas untuk dipergunakan sebagaimana mestinya.</p>
+          <table class="no-border-table" style="width:100%; margin-top:6px; font-size:8.4pt; line-height:1.15;">
+            <tr>
+              <td style="width:55%;"></td>
+              <td style="width:45%; text-align:center;">
+                <div><strong>PEJABAT PENGADAAN</strong></div>
+                <div>${state.kegiatan}</div>
+                <div style="height:30px;"></div>
+                <div><strong><u>${state.namaPp}</u></strong></div>
+                <div>${state.nipPp}</div>
+              </td>
+            </tr>
+          </table>
         </div>
       `
     },
@@ -3682,48 +4021,51 @@ function buildAllDocuments() {
       id: 'bahp',
       title: '18. BAHP',
       html: `
-        <div class="paper-a4">
+        <div class="paper-a4 bahp-print-sheet bahp-split-page" data-allow-page-split="true" style="padding: 15mm 18mm; font-size: 10.5pt; line-height: 1.32;">
           ${kopSuratHtml()}
-          <div style="text-align:center; font-weight:bold; margin-bottom:8px;">
-            <div style="font-size:12pt;">BERITA ACARA HASIL PEMILIHAN</div>
+          <div style="text-align:center; font-weight:bold; margin-bottom:10px;">
+            <div style="font-size:13pt;">BERITA ACARA HASIL PEMILIHAN</div>
             <div>Nomor : ${jBahp.nomor}</div>
             <div>Tanggal : ${jBahp.dt.full}</div>
           </div>
-          <p style="text-align:justify;">
+          <p style="text-align:justify; margin-bottom:8px;">
             Pada hari ini ${jBahp.dt.hari} tanggal ${jBahp.dt.tglTerbilang} bulan ${jBahp.dt.bulan} tahun ${jBahp.dt.tahunTerbilang} telah membuat Berita Acara Hasil Non Tender untuk pekerjaan :
           </p>
-          <table class="no-border-table" style="width:100%; margin-bottom:8px;">
-            <tr><td style="width:150px;">Kegiatan</td><td style="width:10px;">:</td><td>${state.kegiatan}</td></tr>
-            <tr><td>Pekerjaan</td><td>:</td><td>${state.pekerjaan}</td></tr>
-            <tr><td>Nilai HPS</td><td>:</td><td>${fmtRp(state.nilaiHps)}</td></tr>
-            <tr><td>Metode Pengadaan</td><td>:</td><td>${state.metode}</td></tr>
-            <tr><td>Kualifikasi Usaha</td><td>:</td><td>${state.kualifikasiUsaha}</td></tr>
+          <table class="no-border-table" style="width:100%; margin-bottom:10px;">
+            <tr><td style="width:155px; padding:2px 4px;">Kegiatan</td><td style="width:10px; padding:2px 4px;">:</td><td style="padding:2px 4px;">${state.kegiatan}</td></tr>
+            <tr><td style="padding:2px 4px;">Pekerjaan</td><td style="padding:2px 4px;">:</td><td style="padding:2px 4px;">${state.pekerjaan}</td></tr>
+            <tr><td style="padding:2px 4px;">Nilai HPS</td><td style="padding:2px 4px;">:</td><td style="padding:2px 4px;">${fmtRp(state.nilaiHps)}</td></tr>
+            <tr><td style="padding:2px 4px;">Metode Pengadaan</td><td style="padding:2px 4px;">:</td><td style="padding:2px 4px;">${state.metode}</td></tr>
+            <tr><td style="padding:2px 4px;">Kualifikasi Usaha</td><td style="padding:2px 4px;">:</td><td style="padding:2px 4px;">${state.kualifikasiUsaha}</td></tr>
           </table>
-          <p><strong>A.</strong> Pembukaan Penawaran Dari ${state.jmlPendaftar} (${terbilangInt(state.jmlPendaftar)}) peserta yang mendaftar terdapat ${state.jmlPenawar} (${terbilangInt(state.jmlPenawar)}) peserta yang memasukan dokumen penawaran, yaitu :</p>
-          <table class="doc-table">
+          <p style="margin-bottom:6px;"><strong>A.</strong> Pembukaan Penawaran Dari ${state.jmlPendaftar} (${terbilangInt(state.jmlPendaftar)}) peserta yang mendaftar terdapat ${state.jmlPenawar} (${terbilangInt(state.jmlPenawar)}) peserta yang memasukan dokumen penawaran, yaitu :</p>
+          <table class="doc-table" style="margin-bottom:10px;">
             <thead><tr><th style="width:35px;">No.</th><th>Nama Perusahaan</th><th>Alamat Peserta</th><th>Nilai Penawaran (Rp)</th></tr></thead>
             <tbody><tr><td style="text-align:center;">1</td><td>${state.namaPerusahaan}</td><td>${state.alamatPerusahaan}</td><td style="text-align:right;">${fmtRp(tot.totPen)}</td></tr></tbody>
           </table>
-          <p><strong>B. Evaluasi Penawaran</strong> (Administrasi: <strong>${admKet}</strong> | Kualifikasi: <strong>${kualKet}</strong> | Teknis: <strong>${teknisKet}</strong> | Harga: <strong>${hargaMs}</strong>)</p>
-          <p><strong>C. Hasil Negoisasi Biaya sebagai berikut :</strong> (${state.namaPerusahaan})</p>
-          <table class="doc-table">
-            <thead><tr><th style="width:35px;">No.</th><th>Uraian</th><th>Nilai (Rp.)</th><th>Persentase</th></tr></thead>
-            <tbody>
-              <tr><td style="text-align:center;">1</td><td>Nilai Penawaran</td><td style="text-align:right;">${fmtRp(tot.totPen)}</td><td style="text-align:center;">${tot.pctPen.toFixed(2)}%</td></tr>
-              <tr><td style="text-align:center;">2</td><td>Nilai Penawaran Terkoreksi</td><td style="text-align:right;">${fmtRp(tot.totPen)}</td><td style="text-align:center;">${tot.pctPen.toFixed(2)}%</td></tr>
-              <tr style="font-weight:bold;"><td style="text-align:center;">3</td><td>Nilai Negoisasi Biaya</td><td style="text-align:right;">${fmtRp(tot.totNego)}</td><td style="text-align:center;">${tot.pctNego.toFixed(2)}%</td></tr>
-            </tbody>
-          </table>
-          <div style="font-weight:bold; margin-top:6px;">Calon Pemenang</div>
-          <table class="no-border-table" style="width:100%; margin-left:10px;">
-            <tr><td style="width:160px;">Nama Perusahaan</td><td style="width:10px;">:</td><td><strong>${state.namaPerusahaan}</strong></td></tr>
-            <tr><td>Alamat Perusahaan</td><td>:</td><td>${state.alamatPerusahaan}</td></tr>
-            <tr><td>NPWP</td><td>:</td><td>${state.npwp}</td></tr>
-            <tr><td>Harga Penawaran Terkoreksi</td><td>:</td><td><strong>Rp. ${fmtRp(tot.totNego)}</strong> (termasuk PPN)</td></tr>
-            <tr><td>Terbilang</td><td>:</td><td><em>${terbilangRupiah(tot.totNego)}</em></td></tr>
-          </table>
-          <p style="margin-top:8px;">Demikian Berita Acara Hasil Pemilihan ini dibuat dengan penuh rasa tanggung jawab untuk dipergunakan dalam penetapan pemenang sebagaimana mestinya.</p>
-          ${ttdPejabatRightHtml()}
+          <p style="margin-bottom:6px;"><strong>B. Evaluasi Penawaran</strong> (Administrasi: <strong>${admKet}</strong> | Kualifikasi: <strong>${kualKet}</strong> | Teknis: <strong>${teknisKet}</strong> | Harga: <strong>${hargaMs}</strong>)</p>
+          <div class="bahp-page-break"></div>
+          <div class="bahp-page-2-start no-break-block" style="padding-top: 4mm;">
+            <p style="margin-top:0; margin-bottom:8px;"><strong>C. Hasil Negoisasi Biaya sebagai berikut :</strong> (${state.namaPerusahaan})</p>
+            <table class="doc-table" style="margin-bottom:14px;">
+              <thead><tr><th style="width:35px;">No.</th><th>Uraian</th><th>Nilai (Rp.)</th><th>Persentase</th></tr></thead>
+              <tbody>
+                <tr><td style="text-align:center;">1</td><td>Nilai Penawaran</td><td style="text-align:right;">${fmtRp(tot.totPen)}</td><td style="text-align:center;">${tot.pctPen.toFixed(2)}%</td></tr>
+                <tr><td style="text-align:center;">2</td><td>Nilai Penawaran Terkoreksi</td><td style="text-align:right;">${fmtRp(tot.totPen)}</td><td style="text-align:center;">${tot.pctPen.toFixed(2)}%</td></tr>
+                <tr style="font-weight:bold;"><td style="text-align:center;">3</td><td>Nilai Negoisasi Biaya</td><td style="text-align:right;">${fmtRp(tot.totNego)}</td><td style="text-align:center;">${tot.pctNego.toFixed(2)}%</td></tr>
+              </tbody>
+            </table>
+            <div style="font-weight:bold; margin-top:10px; margin-bottom:6px;">Calon Pemenang</div>
+            <table class="no-border-table" style="width:100%; margin-left:10px; margin-bottom:12px;">
+              <tr><td style="width:175px; padding:2px 4px;">Nama Perusahaan</td><td style="width:10px; padding:2px 4px;">:</td><td style="padding:2px 4px;"><strong>${state.namaPerusahaan}</strong></td></tr>
+              <tr><td style="padding:2px 4px;">Alamat Perusahaan</td><td style="padding:2px 4px;">:</td><td style="padding:2px 4px;">${state.alamatPerusahaan}</td></tr>
+              <tr><td style="padding:2px 4px;">NPWP</td><td style="padding:2px 4px;">:</td><td style="padding:2px 4px;">${state.npwp}</td></tr>
+              <tr><td style="padding:2px 4px;">Harga Penawaran Terkoreksi</td><td style="padding:2px 4px;">:</td><td style="padding:2px 4px;"><strong>Rp. ${fmtRp(tot.totNego)}</strong> (termasuk PPN)</td></tr>
+              <tr><td style="padding:2px 4px;">Terbilang</td><td style="padding:2px 4px;">:</td><td style="padding:2px 4px;"><em>${terbilangRupiah(tot.totNego)}</em></td></tr>
+            </table>
+            <p style="margin-top:10px;">Demikian Berita Acara Hasil Pemilihan ini dibuat dengan penuh rasa tanggung jawab untuk dipergunakan dalam penetapan pemenang sebagaimana mestinya.</p>
+            ${ttdPejabatRightHtml()}
+          </div>
         </div>
       `
     },
@@ -3731,7 +4073,7 @@ function buildAllDocuments() {
       id: 'penetapan_pengumuman',
       title: '19. Penetapan & Pengumuman',
       html: `
-        <div class="paper-a4">
+        <div class="paper-a4 bahp-print-sheet bahp-split-page">
           ${kopSuratHtml()}
           <div style="text-align:right; margin-bottom:10px;">Sangatta, ${jTtp.dt.full}</div>
           <table class="no-border-table" style="width:100%; margin-bottom:10px;">
@@ -3881,7 +4223,7 @@ function downloadSingleDocWord(docId) {
     border: 3pt dashed #000;
     padding: 18pt 20pt 24pt 20pt;
     text-align: center;
-    font-family: Calibri, Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
   }
   .kop-surat {
     display: flex;
@@ -3914,6 +4256,19 @@ function downloadSingleDocWord(docId) {
   table.doc-table th { background-color: #f3f4f6; font-weight: bold; text-align: center; }
   table.no-border-table { width: 100% !important; border-collapse: collapse; table-layout: fixed; }
   table.no-border-table td { border: none !important; padding: 1.5px 3px; vertical-align: top; word-wrap: break-word; }
+
+  .paper-a4.baep-uniform-sheet {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+  }
+  .paper-a4.baep-uniform-sheet p,
+  .paper-a4.baep-uniform-sheet td,
+  .paper-a4.baep-uniform-sheet th,
+  .paper-a4.baep-uniform-sheet div {
+    font-family: Arial, Helvetica, sans-serif !important;
+  }
+
 </style>
 </head>
 <body>${cleanInner}</body>
@@ -3951,13 +4306,13 @@ function paginatePrintSheetsForPrint(containerEl) {
   try {
     sheets.forEach(sheet => {
       // Skip cover sheet
-      if (sheet.querySelector('.cover-frame')) return;
+      if (sheet.querySelector('.cover-frame') || sheet.dataset.noPageSplit === 'true' || sheet.classList.contains('bahp-split-page')) return;
 
       const isLandscape = sheet.classList.contains('landscape');
       const sheetWidthCss = isLandscape ? '297mm' : '210mm';
       const pageOrientClass = isLandscape ? 'print-page-landscape' : 'print-page-portrait';
       // Safe printable height budget (in px at 96dpi) so bottom signature/notes never clip at page margin
-      const MAX_PAGE_HEIGHT_PX = isLandscape ? 635 : 940;
+      const MAX_PAGE_HEIGHT_PX = isLandscape ? 755 : 1035;
 
       // Locate main data table (.doc-table) if present
       const mainTable = sheet.querySelector('table.doc-table');
@@ -4066,7 +4421,7 @@ function paginatePrintSheetsForPrint(containerEl) {
       const generatedPagesHtml = pagesSpec.map((pg, idx) => {
         const sumStr = pg.includeSummary && summaryRows.length ? `<tbody>${summaryRows.map(r => r.outerHTML).join('')}</tbody>` : '';
         const sufStr = pg.includeSuffix ? suffixHtml : '';
-        const pageBadge = pagesSpec.length > 1 ? ` <span style="font-weight:normal; font-size:8pt;">(Hal. ${idx + 1}/${pagesSpec.length})</span>` : '';
+        const pageBadge = '';
 
         // Inject page badge into first heading/title child if present
         const tempPrefix = document.createElement('div');
@@ -4134,7 +4489,7 @@ function renderPreview() {
           <span class="text-xs font-bold text-slate-800">${docObj.title}</span>
           <div class="flex items-center gap-2">
             <button onclick="printSingleDocPdf('${docObj.id}')" class="px-2.5 py-1 text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white rounded cursor-pointer">
-              Download PDF
+              Cetak
             </button>
           </div>
         </div>
@@ -4184,6 +4539,8 @@ function printAllDocs() {
     window.removeEventListener("afterprint", restoreTitle);
   };
   window.addEventListener("afterprint", restoreTitle);
+  if (typeof applyDynamicPdfDocumentTitle === "function") applyDynamicPdfDocumentTitle();
+
   window.print();
   setTimeout(() => {
     if (document.title !== prevTitle) document.title = prevTitle;
@@ -4194,7 +4551,7 @@ function printAllDocs() {
   }, 2000);
 }
 
-function downloadSemuaDokumenPdf() {
+function cetakSimpanSemuaDokumen() {
   printAllDocs();
 }
 
@@ -4280,8 +4637,8 @@ function exportWord() {
     padding: 0 !important;
     margin: 0 !important;
     box-shadow: none !important;
-    font-family: 'Times New Roman', Times, serif;
-    font-size: 10.5pt;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
     line-height: 1.3;
     color: #000;
     page-break-inside: avoid;
@@ -4298,7 +4655,7 @@ function exportWord() {
     border: 3pt dashed #000;
     padding: 18pt 20pt 24pt 20pt;
     text-align: center;
-    font-family: Calibri, Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
   }
   .kop-surat {
     display: flex;
@@ -4355,6 +4712,19 @@ function exportWord() {
     page-break-inside: avoid;
     break-inside: avoid;
   }
+
+  .paper-a4.baep-uniform-sheet {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+  }
+  .paper-a4.baep-uniform-sheet p,
+  .paper-a4.baep-uniform-sheet td,
+  .paper-a4.baep-uniform-sheet th,
+  .paper-a4.baep-uniform-sheet div {
+    font-family: Arial, Helvetica, sans-serif !important;
+  }
+
 </style>
 </head>
 <body>${sections}${finalSectPr}</body>
@@ -4995,7 +5365,7 @@ function updateStepGuardUi(blockedMsg = null) {
       actionBtn.setAttribute('onclick', 'submitRekapToGoogleFormDirect()');
       actionBtn.className = 'px-2.5 py-1 text-[11px] font-bold bg-purple-700 hover:bg-purple-600 text-white rounded cursor-pointer';
     } else if (onPreview) {
-      actionBtn.textContent = 'Download Semua Dokumen PDF';
+      actionBtn.textContent = 'Cetak/Simpan Semua Dokumen';
       actionBtn.setAttribute('onclick', 'handleStepBannerAction()');
       actionBtn.className = 'px-2.5 py-1 text-[11px] font-bold bg-blue-700 hover:bg-blue-600 text-white rounded cursor-pointer';
     } else {
@@ -5175,6 +5545,34 @@ function closeDataBerhasilDimuatModal() {
   const modal = document.getElementById('modal-data-berhasil-dimuat');
   const cb = _dataBerhasilDimuatOnClose;
   _dataBerhasilDimuatOnClose = null;
+  if (modal) modal.classList.add('hidden');
+  if (cb) cb();
+}
+
+
+let _uploadFolderAlertOnClose = null;
+
+function openUploadFolderAlertModal(msg, onClose) {
+  const modal = document.getElementById('modal-upload-folder-alert');
+  const msgEl = document.getElementById('upload-folder-alert-message');
+  _uploadFolderAlertOnClose = typeof onClose === 'function' ? onClose : null;
+  if (!modal || !msgEl) {
+    window.alert(msg);
+    if (_uploadFolderAlertOnClose) {
+      const cb = _uploadFolderAlertOnClose;
+      _uploadFolderAlertOnClose = null;
+      cb();
+    }
+    return;
+  }
+  msgEl.textContent = msg;
+  modal.classList.remove('hidden');
+}
+
+function closeUploadFolderAlertModal() {
+  const modal = document.getElementById('modal-upload-folder-alert');
+  const cb = _uploadFolderAlertOnClose;
+  _uploadFolderAlertOnClose = null;
   if (modal) modal.classList.add('hidden');
   if (cb) cb();
 }
@@ -6096,7 +6494,7 @@ function syncSaveAsXmlVisibility() {
   const hasVisibleDownloadAllPdf = allBtns.some((el) => {
     if (!el || el.id === "btn-guard-save-xml") return false;
     const txt = String(el.textContent || "").trim().toLowerCase();
-    if (!txt.includes("download semua dokumen pdf")) return false;
+    if (!txt.includes("cetak/simpan semua dokumen") && !txt.includes("download semua dokumen pdf")) return false;
     if (el.classList.contains("hidden") || el.closest(".hidden")) return false;
     const style = window.getComputedStyle(el);
     if (style.display === "none" || style.visibility === "hidden") return false;
@@ -6940,6 +7338,8 @@ function printRekapPlPdf() {
   };
   window.addEventListener("afterprint", restore);
   setTimeout(() => {
+    if (typeof applyDynamicPdfDocumentTitle === "function") applyDynamicPdfDocumentTitle();
+
     window.print();
     setTimeout(() => {
       if (document.title !== prevTitle) document.title = prevTitle;
@@ -6947,6 +7347,61 @@ function printRekapPlPdf() {
     }, 1500);
   }, 60);
 }
+
+
+
+function sanitizePdfFilePart(str) {
+  return String(str || "")
+    .replace(/[\/:*?"<>|]+/g, "-")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getActiveSheetAndPaketPdfTitle(overrideSheetTitle = "") {
+  const paket = sanitizePdfFilePart(
+    (typeof state !== "undefined" && (state.pekerjaan || state.kegiatan)) || "Paket Pekerjaan"
+  ) || "Paket Pekerjaan";
+
+  let sheetLabel = sanitizePdfFilePart(overrideSheetTitle);
+  if (!sheetLabel && typeof state !== "undefined" && state.activeDoc && state.activeDoc !== "all") {
+    try {
+      const docs = typeof buildAllDocuments === "function" ? buildAllDocuments() : [];
+      const found = docs.find(d => d && d.id === state.activeDoc);
+      if (found && found.title) {
+        sheetLabel = sanitizePdfFilePart(found.title.replace(/^\d+\.\s*/, ""));
+      }
+    } catch (e) {}
+  }
+  if (!sheetLabel) {
+    sheetLabel = "Semua Dokumen";
+  }
+  return `${sheetLabel} - ${paket}`;
+}
+
+function applyDynamicPdfDocumentTitle(overrideSheetTitle = "") {
+  const nextTitle = getActiveSheetAndPaketPdfTitle(overrideSheetTitle);
+  if (nextTitle) {
+    document.title = nextTitle;
+  }
+  return nextTitle;
+}
+
+(function installPdfPrintTitleHook() {
+  if (window.__pdfPrintTitleHookInstalled) return;
+  window.__pdfPrintTitleHookInstalled = true;
+  let prevTitleBeforePrint = document.title;
+
+  window.addEventListener("beforeprint", function() {
+    prevTitleBeforePrint = document.title;
+    applyDynamicPdfDocumentTitle();
+  });
+
+  window.addEventListener("afterprint", function() {
+    if (prevTitleBeforePrint) {
+      document.title = prevTitleBeforePrint;
+    }
+  });
+})();
 
 </script>
 </body>
