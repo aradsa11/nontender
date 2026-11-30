@@ -768,6 +768,9 @@
             <p class="text-xs text-slate-500">Jika ada Harga yang melebihi 110% maka Negosiasi akan Otomatis Terkoreksi ke 110% dari HPS</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-download-harga-nego-excel" onclick="downloadHargaNegoBarisExcel()" title="Download harga nego khusus baris Negosiasi Sat. ke Excel (.xlsx)" class="px-3 py-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded cursor-pointer">
+              Download Harga Nego (.xlsx)
+            </button>
             <button type="button" id="btn-download-total-selisih" onclick="downloadTotalSelisihXlsx()" class="hidden px-3 py-1.5 text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white rounded cursor-pointer">
               Rekap Selisih
             </button>
@@ -3059,6 +3062,88 @@ function kembaliKeHps() {
     ? "Negosiasi akan di tetapkan dengan HPS 110%"
     : "Negosiasi akan di tetapkan dengan HPS 100%";
   openHpsKoreksiConfirmModal(nextMsg);
+}
+
+
+function downloadHargaNegoBarisExcel() {
+  if (typeof readFormInputs === "function") readFormInputs();
+  if (typeof XLSX === "undefined") {
+    alert("Library XLSX belum dimuat. Pastikan koneksi internet aktif.");
+    return;
+  }
+
+  const rows = [];
+  rows.push(["No", "Uraian Pekerjaan", "Sat", "Vol", "HPS Satuan (Rp)", "Penawaran Sat. (Rp)", "Negosiasi Sat. (Rp)", "Jumlah Negosiasi (Rp)"]);
+
+  let itemCounter = 1;
+  (state.items || []).forEach((it) => {
+    if (!it) return;
+    const hasVol = it.vol !== null && it.vol !== undefined && !isNaN(Number(it.vol)) && it.vol !== "";
+    const uraianStr = String(it.uraian || "").trim();
+    const satStr = String(it.sat || "").trim();
+
+    if (!hasVol) {
+      rows.push([
+        itemCounter++,
+        uraianStr,
+        satStr,
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]);
+      return;
+    }
+
+    const volNum = Number(it.vol) || 0;
+    const hpsVal = Number(it.hps) || 0;
+    const penVal = Number(it.pen) || 0;
+
+    const info = typeof getItemNegoAndTimpangStatus === "function"
+      ? getItemNegoAndTimpangStatus(it)
+      : { negoSat: Number(it.nego) || 0, jmlNego: volNum * (Number(it.nego) || 0) };
+
+    const negoSatVal = Number(info.negoSat) || 0;
+    const jmlNegoVal = Number(info.jmlNego) || (volNum * negoSatVal);
+
+    rows.push([
+      itemCounter++,
+      uraianStr,
+      satStr,
+      volNum,
+      hpsVal,
+      penVal,
+      negoSatVal,
+      jmlNegoVal
+    ]);
+  });
+
+  if (rows.length === 1) {
+    alert("Tidak ada baris data item Negosiasi Sat. yang dapat diekspor ke Excel.");
+    return;
+  }
+
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  ws["!cols"] = [
+    { wch: 6 },
+    { wch: 48 },
+    { wch: 10 },
+    { wch: 12 },
+    { wch: 18 },
+    { wch: 18 },
+    { wch: 20 },
+    { wch: 22 }
+  ];
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Negosiasi Sat.");
+
+  const rawPaket = String(state.pekerjaan || state.kegiatan || "Paket").trim();
+  const safePaket = rawPaket.replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "_").slice(0, 60) || "Paket";
+  const fileName = `Harga_Nego_Satuan_${safePaket}.xlsx`;
+
+  XLSX.writeFile(wb, fileName);
 }
 
 function downloadTotalSelisihXlsx() {
